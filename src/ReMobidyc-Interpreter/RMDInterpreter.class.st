@@ -531,12 +531,6 @@ RMDInterpreter >> patchOfIndividual: anInteger definition: aRMDAnimatDefinitionN
 ]
 
 { #category : 'space access' }
-RMDInterpreter >> patchesAndCentroidsDo: aBlock [
-
-	spaceModel patchOffsetsAndCentroidsDo: (RMDPatchOffsetBlockAdapter patch: memory patch block: aBlock)
-]
-
-{ #category : 'space access' }
 RMDInterpreter >> patchesDo: aBlock [
 
 	| patch |

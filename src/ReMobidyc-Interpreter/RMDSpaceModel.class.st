@@ -1,15 +1,27 @@
 Class {
 	#name : 'RMDSpaceModel',
 	#superclass : 'Object',
+	#instVars : [
+		'patchLength',
+		'yDivisions',
+		'patchMemorySize',
+		'xDivisions'
+	],
 	#category : 'ReMobidyc-Interpreter-Space',
 	#package : 'ReMobidyc-Interpreter',
 	#tag : 'Space'
 }
 
 { #category : 'accessing-geometry' }
-RMDSpaceModel >> centroidFromPatchOffset: anInteger do: aBlock [
+RMDSpaceModel >> centerXFromPatchOffset: anInteger [
 
-	^ self subclassResponsibility
+	^ (self xIndexFromPatchOffset: anInteger) asFloat - 0.5 * patchLength
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> centerYFromPatchOffset: anInteger [
+
+	^ (self yIndexFromPatchOffset: anInteger) asFloat - 0.5 * patchLength
 ]
 
 { #category : 'accessing-geometry' }
@@ -22,6 +34,12 @@ RMDSpaceModel >> dimension [
 RMDSpaceModel >> directionOfPatchOffset: anInteger fromIndividual: anotherInteger definition: aRMDAnimatDefinitionNode memory: aRMDMemory [
 
 	^ self subclassResponsibility
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> east [
+
+	^ patchLength * xDivisions
 ]
 
 { #category : 'enumerating-geometry' }
@@ -69,6 +87,12 @@ RMDSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsDo: aBlock [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> north [
+
+	^ patchLength * yDivisions
+]
+
 { #category : 'accessing-structure' }
 RMDSpaceModel >> numberOfPatches [
 
@@ -90,17 +114,30 @@ RMDSpaceModel >> patchInfoKeysDo: aBlock [
 { #category : 'accessing-geometry' }
 RMDSpaceModel >> patchLength [
 
-	^ self subclassResponsibility
+	^ patchLength
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> patchLength: aNumber [
+
+	patchLength := aNumber
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> patchMemorySize [
+
+	^ patchMemorySize
+]
+
+{ #category : 'accessing-memory' }
+RMDSpaceModel >> patchMemorySize: aNumber [
+
+	patchMemorySize := aNumber max: 1.
+	self updateMemorySteps
 ]
 
 { #category : 'accessing-memory' }
 RMDSpaceModel >> patchOffsetAtIndividual: anInteger definition: aRMDAgentDefinitionNode memory: aRMDMemory [
-
-	^ self subclassResponsibility
-]
-
-{ #category : 'enumerating-geometry' }
-RMDSpaceModel >> patchOffsetsAndCentroidsDo: aBlock [
 
 	^ self subclassResponsibility
 ]
@@ -117,8 +154,20 @@ RMDSpaceModel >> patchSize [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> south [
+
+	^ 0.0
+]
+
 { #category : 'accessing-memory' }
 RMDSpaceModel >> totalMemorySize [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'updating' }
+RMDSpaceModel >> updateMemorySteps [
 
 	^ self subclassResponsibility
 ]
@@ -127,4 +176,58 @@ RMDSpaceModel >> totalMemorySize [
 RMDSpaceModel >> visualizerClass [
 
 	^ self subclassResponsibility
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> west [
+
+	^ 0.0
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> xDivisions [
+
+	^ xDivisions
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> xDivisions: anInteger [
+
+	xDivisions := anInteger
+]
+
+{ #category : 'accessing-memory' }
+RMDSpaceModel >> xIndexFromPatchOffset: anInteger [
+
+	^ self subclassResponsibility 
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> xIndexFromX: aNumber [
+
+	^ aNumber // patchLength + 1
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> yDivisions [
+
+	^ yDivisions
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> yDivisions: anInteger [
+
+	yDivisions := anInteger
+]
+
+{ #category : 'accessing-memory' }
+RMDSpaceModel >> yIndexFromPatchOffset: anInteger [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> yIndexFromY: aNumber [
+
+	^ aNumber // patchLength + 1
 ]

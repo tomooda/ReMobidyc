@@ -3,11 +3,7 @@ Class {
 	#superclass : 'RMDSpaceModel',
 	#instVars : [
 		'xStep',
-		'yStep',
-		'xDivisions',
-		'yDivisions',
-		'patchMemorySize',
-		'patchLength'
+		'yStep'
 	],
 	#category : 'ReMobidyc-Interpreter-Space',
 	#package : 'ReMobidyc-Interpreter',
@@ -23,24 +19,6 @@ RMD2DSpaceModel class >> squarePatches: xDivisions by: yDivisions length: patchL
 		  yDivisions: yDivisions;
 		  patchMemorySize: patchSize;
 		  yourself
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> centerXFromPatchOffset: anInteger [
-
-	^ (self xIndexFromPatchOffset: anInteger) asFloat - 0.5 * patchLength
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> centerYFromPatchOffset: anInteger [
-
-	^ (self yIndexFromPatchOffset: anInteger) asFloat - 0.5 * patchLength
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> centroidFromPatchOffset: anInteger do: aBlock [
-
-	^ aBlock value: (self centerXFromPatchOffset: anInteger) value: (self centerYFromPatchOffset: anInteger)
 ]
 
 { #category : 'accessing-geometry' }
@@ -60,12 +38,6 @@ RMD2DSpaceModel >> directionOfPatchOffset: anInteger fromIndividual: anotherInte
 	^ (x isZero and: [ y isZero ])
 		  ifTrue: [ nil ]
 		  ifFalse: [ (x @ y) theta ]
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> east [
-
-	^ patchLength * xDivisions
 ]
 
 { #category : 'accessing-structure' }
@@ -151,12 +123,6 @@ RMD2DSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsDo: aBlock [
 	self northOfPatchOffset: anInteger do: aBlock
 ]
 
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> north [
-
-	^ patchLength * yDivisions
-]
-
 { #category : 'accessing-structure' }
 RMD2DSpaceModel >> northOfPatchOffset: anInteger do: aBlock [
 
@@ -182,31 +148,6 @@ RMD2DSpaceModel >> patchInfoKeysDo: aBlock [
 	aBlock
 		value: 'center x';
 		value: 'center y'
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> patchLength [
-
-	^ patchLength
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> patchLength: aNumber [
-
-	patchLength := aNumber
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> patchMemorySize [
-
-	^ patchMemorySize
-]
-
-{ #category : 'accessing-memory' }
-RMD2DSpaceModel >> patchMemorySize: aNumber [
-
-	patchMemorySize := aNumber max: 1.
-	self updateMemorySteps
 ]
 
 { #category : 'accessing-memory' }
@@ -254,12 +195,6 @@ RMD2DSpaceModel >> patchSize [
 	^ patchLength squared
 ]
 
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> south [
-
-	^ 0.0
-]
-
 { #category : 'accessing-structure' }
 RMD2DSpaceModel >> southOfPatchOffset: anInteger do: aBlock [
 
@@ -285,28 +220,10 @@ RMD2DSpaceModel >> visualizerClass [
 	^ RMD2dVisualizer
 ]
 
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> west [
-
-	^ 0.0
-]
-
 { #category : 'accessing-structure' }
 RMD2DSpaceModel >> westOfPatchOffset: anInteger do: aBlock [
 
 	(self xIndexFromPatchOffset: anInteger) > 1 ifTrue: [ aBlock value: anInteger - xStep ]
-]
-
-{ #category : 'accessing-structure' }
-RMD2DSpaceModel >> xDivisions [
-
-	^ xDivisions
-]
-
-{ #category : 'accessing-structure' }
-RMD2DSpaceModel >> xDivisions: anInteger [
-
-	xDivisions := anInteger
 ]
 
 { #category : 'accessing-memory' }
@@ -315,32 +232,8 @@ RMD2DSpaceModel >> xIndexFromPatchOffset: anInteger [
 	^ anInteger // patchMemorySize \\ xDivisions + 1 min: xDivisions max: 1
 ]
 
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> xIndexFromX: aNumber [
-
-	^ aNumber // patchLength + 1
-]
-
-{ #category : 'accessing-structure' }
-RMD2DSpaceModel >> yDivisions [
-
-	^ yDivisions
-]
-
-{ #category : 'accessing-structure' }
-RMD2DSpaceModel >> yDivisions: anInteger [
-
-	yDivisions := anInteger
-]
-
 { #category : 'accessing-memory' }
 RMD2DSpaceModel >> yIndexFromPatchOffset: anInteger [
 
 	^ anInteger // yStep + 1 min: yDivisions max: 1
-]
-
-{ #category : 'accessing-geometry' }
-RMD2DSpaceModel >> yIndexFromY: aNumber [
-
-	^ aNumber // patchLength + 1
 ]
