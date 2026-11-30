@@ -1195,7 +1195,7 @@ RMDSimulationModel >> south [
 { #category : 'accessing - patch' }
 RMDSimulationModel >> spaceModel [
 
-	^ RMD2dSpaceModel
+	^ RMD2d4waysSpaceModel
 		  squarePatches: self patchXDivisions
 		  by: self patchYDivisions
 		  length: self patchLength

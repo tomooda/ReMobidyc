@@ -14,6 +14,12 @@ Class {
 	#tag : 'Space'
 }
 
+{ #category : 'testing' }
+RMDSpaceModel class >> isAbstract [
+
+	^ self == RMDSpaceModel
+]
+
 { #category : 'accessing-geometry' }
 RMDSpaceModel >> centerXFromPatchOffset: anInteger [
 
@@ -49,6 +55,12 @@ RMDSpaceModel >> directionOfPatchOffset: anInteger fromIndividual: anotherIntege
 RMDSpaceModel >> east [
 
 	^ patchLength * xDivisions
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> eastOfPatchOffset: anInteger do: aBlock [
+
+	(self xIndexFromPatchOffset: anInteger) < xDivisions ifTrue: [ aBlock value: anInteger + xStep ]
 ]
 
 { #category : 'enumerating-geometry' }
@@ -88,7 +100,7 @@ RMDSpaceModel >> is2dSpace [
 ]
 
 { #category : 'enumerating-structure' }
-RMDSpaceModel >> neighborsFromOffset: anInteger do: aBlock [
+RMDSpaceModel >> neighborsFromPatchOffset: anInteger do: aBlock [
 
 	| argumentCount |
 	argumentCount := aBlock argumentCount.
@@ -112,6 +124,12 @@ RMDSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsDo: aBlock [
 RMDSpaceModel >> north [
 
 	^ patchLength * yDivisions
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> northOfPatchOffset: anInteger do: aBlock [
+
+	(self yIndexFromPatchOffset: anInteger) < yDivisions ifTrue: [ aBlock value: anInteger + yStep ]
 ]
 
 { #category : 'accessing-structure' }
@@ -166,7 +184,7 @@ RMDSpaceModel >> patchOffsetAtIndividual: anInteger definition: aRMDAgentDefinit
 { #category : 'enumerating-memory' }
 RMDSpaceModel >> patchOffsetsDo: aBlock [
 
-	^ self subclassResponsibility
+	0 to: self totalMemorySize - 1 by: patchMemorySize do: aBlock
 ]
 
 { #category : 'accessing-geometry' }
@@ -179,6 +197,12 @@ RMDSpaceModel >> patchSize [
 RMDSpaceModel >> south [
 
 	^ 0.0
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> southOfPatchOffset: anInteger do: aBlock [
+
+	(self yIndexFromPatchOffset: anInteger) > 1 ifTrue: [ aBlock value: anInteger - yStep ]
 ]
 
 { #category : 'accessing-memory' }
@@ -204,6 +228,12 @@ RMDSpaceModel >> visualizerClass [
 RMDSpaceModel >> west [
 
 	^ 0.0
+]
+
+{ #category : 'accessing-structure' }
+RMDSpaceModel >> westOfPatchOffset: anInteger do: aBlock [
+
+	(self xIndexFromPatchOffset: anInteger) > 1 ifTrue: [ aBlock value: anInteger - xStep ]
 ]
 
 { #category : 'accessing-structure' }

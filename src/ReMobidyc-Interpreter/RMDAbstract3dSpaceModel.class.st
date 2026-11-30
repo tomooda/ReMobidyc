@@ -11,6 +11,12 @@ Class {
 	#tag : 'Space'
 }
 
+{ #category : 'testing' }
+RMDAbstract3dSpaceModel class >> isAbstract [
+
+	^ self == RMDAbstract3dSpaceModel
+]
+
 { #category : 'accessing-geometry' }
 RMDAbstract3dSpaceModel >> ceiling [
 
@@ -29,10 +35,40 @@ RMDAbstract3dSpaceModel >> dimension [
 	^ RMDType volume
 ]
 
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> downOfPatchOffset: anInteger do: aBlock [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'accessing-geometry' }
 RMDAbstract3dSpaceModel >> floor [
 
 	^ self subclassResponsibility
+]
+
+{ #category : 'enumerating-geometry' }
+RMDAbstract3dSpaceModel >> fromIndividual: anInteger definition: aRMDAnimatDefinitionNode memory: aRMDMemory withinRadius: aNumber patchOffsetsDo: aBlock [
+
+	| x y z d2 |
+	x := aRMDMemory at: anInteger + (aRMDAnimatDefinitionNode offsetAt: 'x' ifAbsent: [ ]).
+	y := aRMDMemory at: anInteger + (aRMDAnimatDefinitionNode offsetAt: 'y' ifAbsent: [ ]).
+	z := aRMDMemory at: anInteger + (aRMDAnimatDefinitionNode offsetAt: 'z' ifAbsent: [ ]).
+	d2 := aNumber squared.
+	((self xIndexFromX: x - aNumber) max: 1) to: ((self xIndexFromX: x + aNumber) min: xDivisions) do: [ :xIndex |
+			| x1 x2 dx dy |
+			x1 := xIndex * patchLength.
+			x2 := x1 - patchLength.
+			dx := (x1 - x) abs min: (x2 - x) abs.
+			dy := (d2 - dx squared) sqrt.
+			((self yIndexFromY: y - dy) max: 1) to: ((self yIndexFromY: y + dy) min: yDivisions) do: [ :yIndex |
+					| y1 y2 ddy ddz |
+					y1 := yIndex * patchLength.
+					y2 := y1 - patchLength.
+					ddy := (y1 - y) abs min: (y2 - y) abs.
+					ddz := (d2 - ddy squared) sqrt.
+					((self zIndexFromZ: z - ddz) max: 1) to: ((self zIndexFromZ: z + ddz) min: zDivisions) do: [ :zIndex |
+					aBlock value: (self patchOffsetFromXIndex: xIndex yIndex: yIndex zIndex: zIndex) ] ] ]
 ]
 
 { #category : 'accessing-geometry' }
@@ -68,6 +104,17 @@ RMDAbstract3dSpaceModel >> initialize [
 	zStep := 1
 ]
 
+{ #category : 'enumerating-structure' }
+RMDAbstract3dSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsDo: aBlock [
+
+	self eastOfPatchOffset: anInteger do: aBlock.
+	self northOfPatchOffset: anInteger do: aBlock.
+	self westOfPatchOffset: anInteger do: aBlock.
+	self southOfPatchOffset: anInteger do: aBlock.
+	self upOfPatchOffset: anInteger do: aBlock.
+	self downOfPatchOffset: anInteger do: aBlock
+]
+
 { #category : 'accessing-structure' }
 RMDAbstract3dSpaceModel >> numberOfPatches [
 
@@ -80,6 +127,64 @@ RMDAbstract3dSpaceModel >> patchInfoFromPatchOffset: anInteger do: aBlock [
 	aBlock value: 'center x' value: (self centerXFromPatchOffset: anInteger).
 	aBlock value: 'center y' value: (self centerYFromPatchOffset: anInteger).
 	aBlock value: 'center z' value: (self centerZFromPatchOffset: anInteger)
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> patchInfoKeysDo: aBlock [
+
+	aBlock
+		value: 'center x';
+		value: 'center y';
+		value: 'center z'
+]
+
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> patchOffsetAtIndividual: anInteger definition: aRMDAgentDefinitionNode memory: aRMDMemory [
+
+	| x y z |
+	x := aRMDMemory at: anInteger + (aRMDAgentDefinitionNode
+			      offsetAt: 'x'
+			      ifAbsent: [ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'x' agent: nil) ]).
+	y := aRMDMemory at: anInteger + (aRMDAgentDefinitionNode
+			      offsetAt: 'y'
+			      ifAbsent: [ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'y' agent: nil) ]).
+	z := aRMDMemory at: anInteger + (aRMDAgentDefinitionNode
+			      offsetAt: 'z'
+			      ifAbsent: [ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'z' agent: nil) ]).
+	^ self patchOffsetFromX: x y: y z: z
+]
+
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> patchOffsetFromX: aNumber y: anotherNumber z: yetAnotherNumber [
+
+	^ (aNumber // patchLength min: xDivisions - 1 max: 0) * xStep
+	  + ((anotherNumber // patchLength min: yDivisions - 1 max: 0) * yStep)
+	  + ((anotherNumber // patchVerticalLength min: zDivisions - 1 max: 0) * zStep)
+]
+
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> patchOffsetFromXIndex: anInteger yIndex: anotherInteger zIndex: yetAnotherInteger [
+
+	^ (anInteger min: xDivisions max: 1) - 1 * xStep + ((anotherInteger min: yDivisions max: 1) - 1 * yStep)
+	  + ((yetAnotherInteger min: zDivisions max: 1) - 1 * zStep)
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> patchSize [
+
+	^ patchLength squared * patchVerticalLength
+]
+
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> totalMemorySize [
+
+	^ xDivisions * yDivisions * zDivisions * patchMemorySize
+]
+
+{ #category : 'accessing-memory' }
+RMDAbstract3dSpaceModel >> upOfPatchOffset: anInteger do: aBlock [
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'updating' }
@@ -105,4 +210,10 @@ RMDAbstract3dSpaceModel >> yIndexFromPatchOffset: anInteger [
 RMDAbstract3dSpaceModel >> zIndexFromPatchOffset: anInteger [
 
 	^ anInteger // zStep + 1 min: zDivisions max: 1
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> zIndexFromZ: aNumber [
+
+	^ aNumber // patchVerticalLength + 1
 ]
