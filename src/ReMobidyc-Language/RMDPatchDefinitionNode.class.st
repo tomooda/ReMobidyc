@@ -6,12 +6,6 @@ Class {
 	#tag : 'AST'
 }
 
-{ #category : 'accessing' }
-RMDPatchDefinitionNode class >> createBuiltinAttributes [
-
-	^ {  }
-]
-
 { #category : 'typical instances' }
 RMDPatchDefinitionNode class >> grassField [
 	<script: 'RMDPatchDefinitionNode grassField inspect'>
@@ -24,6 +18,10 @@ RMDPatchDefinitionNode class >> sugarField [
 	<script: 'RMDPatchDefinitionNode sugarField inspect'>
 	^ RMDGrammar current patchDefinition end parse: 'Patch with
 	sugar [kcal].'
+]
+
+{ #category : 'enumerating' }
+RMDPatchDefinitionNode >> builtinAttributeDeclarationsDo: aBlock [
 ]
 
 { #category : 'accessing' }

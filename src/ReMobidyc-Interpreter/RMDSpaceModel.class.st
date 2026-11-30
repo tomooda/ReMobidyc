@@ -7,7 +7,8 @@ Class {
 		'patchMemorySize',
 		'xDivisions',
 		'yStep',
-		'xStep'
+		'xStep',
+		'spatialAttributeDeclarations'
 	],
 	#category : 'ReMobidyc-Interpreter-Space',
 	#package : 'ReMobidyc-Interpreter',
@@ -99,6 +100,12 @@ RMDSpaceModel >> is2dSpace [
 	^ false
 ]
 
+{ #category : 'testing' }
+RMDSpaceModel >> is3dSpace [
+
+	^ false
+]
+
 { #category : 'enumerating-structure' }
 RMDSpaceModel >> neighborsFromPatchOffset: anInteger do: aBlock [
 
@@ -138,13 +145,13 @@ RMDSpaceModel >> numberOfPatches [
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing-geometry' }
+{ #category : 'enumerating-geometry' }
 RMDSpaceModel >> patchInfoFromPatchOffset: anInteger do: aBlock [
 
 	^ self subclassResponsibility
 ]
 
-{ #category : 'accessing-geometry' }
+{ #category : 'enumerating-geometry' }
 RMDSpaceModel >> patchInfoKeysDo: aBlock [
 
 	^ self subclassResponsibility
@@ -203,6 +210,14 @@ RMDSpaceModel >> south [
 RMDSpaceModel >> southOfPatchOffset: anInteger do: aBlock [
 
 	(self yIndexFromPatchOffset: anInteger) > 1 ifTrue: [ aBlock value: anInteger - yStep ]
+]
+
+{ #category : 'accessing-modeling' }
+RMDSpaceModel >> spatialAttributeDeclarations [
+
+	^ {
+		  (RMDAttributeDeclarationNode identifier: 'x' unit: RMDUnit m).
+		  (RMDAttributeDeclarationNode identifier: 'y' unit: RMDUnit m) }
 ]
 
 { #category : 'accessing-memory' }

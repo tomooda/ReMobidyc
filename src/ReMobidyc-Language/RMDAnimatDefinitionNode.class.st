@@ -3,20 +3,13 @@ Class {
 	#superclass : 'RMDAgentDefinitionNode',
 	#instVars : [
 		'identifier',
-		'species'
+		'species',
+		'spatialAttributeDeclarations'
 	],
 	#category : 'ReMobidyc-Language-AST',
 	#package : 'ReMobidyc-Language',
 	#tag : 'AST'
 }
-
-{ #category : 'accessing' }
-RMDAnimatDefinitionNode class >> createBuiltinAttributes [
-
-	^ { 
-		  ('x' -> RMDUnit m).
-		  ('y' -> RMDUnit m) }
-]
 
 { #category : 'typical instances' }
 RMDAnimatDefinitionNode class >> goat [
@@ -46,6 +39,20 @@ RMDAnimatDefinitionNode class >> wolf [
 { #category : 'comparing' }
 RMDAnimatDefinitionNode >> = anObject [
 	^ super = anObject and: [ identifier = anObject identifier ]
+]
+
+{ #category : 'enumerating' }
+RMDAnimatDefinitionNode >> builtinAttributeDeclarationsDo: aBlock [
+
+	self spatialAttributeDeclarationsDo: aBlock
+]
+
+{ #category : 'defaults' }
+RMDAnimatDefinitionNode >> defaultSpatialAttributeDeclarations [
+
+	^ {
+		  (RMDAttributeDeclarationNode identifier: 'x' unit: RMDUnit m).
+		  (RMDAttributeDeclarationNode identifier: 'y' unit: RMDUnit m) }
 ]
 
 { #category : 'accessing' }
@@ -168,6 +175,24 @@ RMDAnimatDefinitionNode >> replaceChildren: aDictionary [
 	aDictionary
 		at: identifier
 		ifPresent: [ :node | identifier := node copy ]
+]
+
+{ #category : 'accessing' }
+RMDAnimatDefinitionNode >> spatialAttributeDeclarations [
+
+	^ spatialAttributeDeclarations ifNil: [ spatialAttributeDeclarations := self defaultSpatialAttributeDeclarations ]
+]
+
+{ #category : 'accessing' }
+RMDAnimatDefinitionNode >> spatialAttributeDeclarations: anArrayOfRMDAttributeDeclarationNode [
+
+	spatialAttributeDeclarations := anArrayOfRMDAttributeDeclarationNode
+]
+
+{ #category : 'enumerating' }
+RMDAnimatDefinitionNode >> spatialAttributeDeclarationsDo: aBlock [
+
+	self spatialAttributeDeclarations do: aBlock
 ]
 
 { #category : 'accessing' }

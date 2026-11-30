@@ -6,17 +6,15 @@ Class {
 	#tag : 'AST'
 }
 
-{ #category : 'accessing' }
-RMDWorldDefinitionNode class >> createBuiltinAttributes [
-
-	^ {  }
-]
-
 { #category : 'typical instances' }
 RMDWorldDefinitionNode class >> empty [
 
 	<script: 'RMDWorldDefinitionNode empty inspect'>
 	^ self attributeDeclarations: Array new utilityDefinitions: Array new
+]
+
+{ #category : 'enumerating' }
+RMDWorldDefinitionNode >> builtinAttributeDeclarationsDo: aBlock [
 ]
 
 { #category : 'accessing' }

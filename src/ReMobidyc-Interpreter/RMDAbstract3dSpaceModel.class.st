@@ -104,6 +104,12 @@ RMDAbstract3dSpaceModel >> initialize [
 	zStep := 1
 ]
 
+{ #category : 'testing' }
+RMDAbstract3dSpaceModel >> is3dSpace [
+
+	^ true
+]
+
 { #category : 'enumerating-structure' }
 RMDAbstract3dSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsDo: aBlock [
 
@@ -173,6 +179,15 @@ RMDAbstract3dSpaceModel >> patchOffsetFromXIndex: anInteger yIndex: anotherInteg
 RMDAbstract3dSpaceModel >> patchSize [
 
 	^ patchLength squared * patchVerticalLength
+]
+
+{ #category : 'accessing-modeling' }
+RMDAbstract3dSpaceModel >> spatialAttributeDeclarations [
+
+	^ {
+		  (RMDAttributeDeclarationNode identifier: 'x' unit: RMDUnit m).
+		  (RMDAttributeDeclarationNode identifier: 'y' unit: RMDUnit m).
+		  (RMDAttributeDeclarationNode identifier: 'z' unit: RMDUnit m) }
 ]
 
 { #category : 'accessing-memory' }

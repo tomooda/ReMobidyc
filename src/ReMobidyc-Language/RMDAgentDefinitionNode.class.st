@@ -7,9 +7,6 @@ Class {
 		'utilityDefinitions',
 		'dataSource'
 	],
-	#classInstVars : [
-		'builtinAttributes'
-	],
 	#category : 'ReMobidyc-Language-AST',
 	#package : 'ReMobidyc-Language',
 	#tag : 'AST'
@@ -22,17 +19,6 @@ RMDAgentDefinitionNode class >> attributeDeclarations: anArrayOfRMDAttributeDecl
 		  attributeDeclarations: anArrayOfRMDAttributeDeclarationNode;
 		  utilityDefinitions: anArrayOfRMDUtilityDefinitionNode;
 		  yourself
-]
-
-{ #category : 'accessing' }
-RMDAgentDefinitionNode class >> builtinAttributes [
-	^ builtinAttributes
-		ifNil: [ builtinAttributes := self createBuiltinAttributes ]
-]
-
-{ #category : 'accessing' }
-RMDAgentDefinitionNode class >> createBuiltinAttributes [
-	^ self subclassResponsibility
 ]
 
 { #category : 'instance creation' }
@@ -71,20 +57,16 @@ RMDAgentDefinitionNode >> agentName [
 
 { #category : 'accessing' }
 RMDAgentDefinitionNode >> allAttributeDeclarations [
-	^ (self builtinAttributes
-		collect:
-			[ :assoc | RMDAttributeDeclarationNode identifier: assoc key unit: assoc value ])
-		, self attributeDeclarations
+
+	^ Array streamContents: [ :stream |
+			  self builtinAttributeDeclarationsDo: [ :decl | stream nextPut: decl ].
+			  stream nextPutAll: self attributeDeclarations ]
 ]
 
 { #category : 'enumerating' }
 RMDAgentDefinitionNode >> allAttributeDeclarationsDo: aBlock [
 
-	self builtinAttributes do: [ :assoc | 
-		aBlock value:
-			(RMDAttributeDeclarationNode
-				 identifier: assoc key
-				 unit: assoc value) ].
+	self builtinAttributeDeclarationsDo: aBlock.
 	self attributeDeclarations do: aBlock
 ]
 
@@ -134,18 +116,15 @@ RMDAgentDefinitionNode >> attributeOffsetAt: aString ifAbsent: errorBlock [
 
 { #category : 'accessing' }
 RMDAgentDefinitionNode >> attributeOffsets [
-	^ attributeOffsets
-		ifNil: [ | offset |
-			attributeOffsets := Dictionary new.
-			offset := -1.
-			self builtinAttributes
-				do: [ :assoc | attributeOffsets at: assoc key put: (offset := offset + 1) ].
-			attributeDeclarations
-				do: [ :declaration | 
-					attributeOffsets
-						at: declaration identifier
-						ifAbsentPut: [ offset := offset + 1 ] ].
-			attributeOffsets ]
+
+	^ attributeOffsets ifNil: [
+			  | offset |
+			  attributeOffsets := Dictionary new.
+			  offset := -1.
+			  self builtinAttributeDeclarationsDo: [ :declaration |
+				  attributeOffsets at: declaration identifier put: (offset := offset + 1) ].
+			  attributeDeclarations do: [ :declaration | attributeOffsets at: declaration identifier ifAbsentPut: [ offset := offset + 1 ] ].
+			  attributeOffsets ]
 ]
 
 { #category : 'enumerating' }
@@ -155,15 +134,15 @@ RMDAgentDefinitionNode >> attributeOffsetsDo: aBlock [
 
 { #category : 'enumerating' }
 RMDAgentDefinitionNode >> attributeUnitsDo: aBlock [
-	self builtinAttributes
-		do: [ :assoc | aBlock value: assoc key value: assoc value ].
-	self
-		attributeDeclarationsDo: [ :decl | aBlock value: decl identifier value: decl unit ]
+
+	self builtinAttributeDeclarationsDo: [ :decl | aBlock value: decl identifier value: decl unit ].
+	self attributeDeclarationsDo: [ :decl | aBlock value: decl identifier value: decl unit ]
 ]
 
-{ #category : 'accessing' }
-RMDAgentDefinitionNode >> builtinAttributes [
-	^ self class builtinAttributes
+{ #category : 'enumerating' }
+RMDAgentDefinitionNode >> builtinAttributeDeclarationsDo: aBlock [
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'enumerating' }
@@ -287,7 +266,8 @@ RMDAgentDefinitionNode >> replaceChildren: aDictionary [
 
 { #category : 'accessing' }
 RMDAgentDefinitionNode >> totalNumberOfAttributes [
-	^ self builtinAttributes size + attributeDeclarations size
+
+	^ self spatialAttributeDeclarations size + attributeDeclarations size
 ]
 
 { #category : 'enumerating' }
