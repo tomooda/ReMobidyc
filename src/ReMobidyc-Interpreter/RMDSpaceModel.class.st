@@ -5,7 +5,9 @@ Class {
 		'patchLength',
 		'yDivisions',
 		'patchMemorySize',
-		'xDivisions'
+		'xDivisions',
+		'yStep',
+		'xStep'
 	],
 	#category : 'ReMobidyc-Interpreter-Space',
 	#package : 'ReMobidyc-Interpreter',
@@ -33,7 +35,14 @@ RMDSpaceModel >> dimension [
 { #category : 'accessing-geometry' }
 RMDSpaceModel >> directionOfPatchOffset: anInteger fromIndividual: anotherInteger definition: aRMDAnimatDefinitionNode memory: aRMDMemory [
 
-	^ self subclassResponsibility
+	| x y |
+	x := (self centerXFromPatchOffset: anInteger)
+	     - (aRMDMemory at: anotherInteger + (aRMDAnimatDefinitionNode offsetAt: 'x' ifAbsent: [ ])).
+	y := (self centerYFromPatchOffset: anInteger)
+	     - (aRMDMemory at: anotherInteger + (aRMDAnimatDefinitionNode offsetAt: 'y' ifAbsent: [ ])).
+	^ (x isZero and: [ y isZero ])
+		  ifTrue: [ nil ]
+		  ifFalse: [ (x @ y) theta ]
 ]
 
 { #category : 'accessing-geometry' }
@@ -58,6 +67,18 @@ RMDSpaceModel >> geometryFromPatchOffset: anInteger [
 RMDSpaceModel >> geometryOfWorld [
 
 	^ self subclassResponsibility
+]
+
+{ #category : 'initialization' }
+RMDSpaceModel >> initialize [
+
+	super initialize.
+	xDivisions := 1.
+	yDivisions := 1.
+	patchMemorySize := 1.
+	xStep := 1.
+	yStep := 1.
+	patchLength := 1.0
 ]
 
 { #category : 'testing' }
@@ -169,7 +190,8 @@ RMDSpaceModel >> totalMemorySize [
 { #category : 'updating' }
 RMDSpaceModel >> updateMemorySteps [
 
-	^ self subclassResponsibility
+	xStep := patchMemorySize.
+	yStep := xStep * xDivisions
 ]
 
 { #category : 'class access' }
