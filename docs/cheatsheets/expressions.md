@@ -138,7 +138,7 @@ The attributes of the object can be accessed in the following ways.
 | cosine | `cos(`**expr**`)` | the cosine of  **expr**  where the  **expr**  must be an angle |
 | | | the  **expr**  must be an angle, such as radians and degrees |
 | absolute value | `abs(`**expr**`)` | the value without the sign |
-| positive | `positive(`**expr**`)` | the value if positive, otherwise `0` |
+| positive | `positive(`**expr**`)` | the value if positive, otherwise 0 |
 | round | `round(`**expr**`)` | the rounded value |
 | floor | `floor(`**expr**`)` | the rounded-down value |
 | ceiling | `ceiling(`**expr**`)` | the rounded-up value |
