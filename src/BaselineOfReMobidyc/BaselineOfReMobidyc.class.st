@@ -319,6 +319,7 @@ BaselineOfReMobidyc >> baselineOf: spec [
 	<baseline>
 	spec for: #common do: [
 			spec
+				baseline: 'SmoothScrolling' with: [ spec repository: 'github://DanielCech/PharoSmoothScrolling:main/src' ];
 				baseline: 'Fed' with: [ spec repository: 'github://tomooda/Fed:main/' ];
 				baseline: 'Micromaid' with: [ spec repository: 'github://tomooda/Micromaid:main/' ];
 				baseline: 'HiDeHo' with: [ spec repository: 'github://tomooda/HiDeHo:main/' ];
@@ -339,7 +340,8 @@ BaselineOfReMobidyc >> baselineOf: spec [
 				package: 'ReMobidyc-Repository' with: [ spec requires: #( 'ReMobidyc-Language' ) ];
 				package: 'ReMobidyc-Spec2' with: [
 						spec requires:
-								#( 'ReMobidyc-Language' 'ReMobidyc-Interpreter' 'ReMobidyc-Units' 'ReMobidyc-Visualization' 'ReMobidyc-Repository' ) ];
+								#( 'SmoothScrolling' 'ReMobidyc-Language' 'ReMobidyc-Interpreter' 'ReMobidyc-Units' 'ReMobidyc-Visualization'
+								   'ReMobidyc-Repository' ) ];
 				package: 'ReMobidyc-Storage-Tests' with: [ spec requires: #( 'ReMobidyc-Storage' ) ];
 				package: 'ReMobidyc-Language-Tests' with: [ spec requires: #( 'ReMobidyc-Language' ) ];
 				package: 'ReMobidyc-Units-Tests' with: [ spec requires: #( 'ReMobidyc-Units' ) ];
