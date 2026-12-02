@@ -208,6 +208,12 @@ RMDAnimatDefinitionNode >> species: aString [
 ]
 
 { #category : 'accessing' }
+RMDAnimatDefinitionNode >> totalNumberOfAttributes [
+
+	^ super totalNumberOfAttributes + self spatialAttributeDeclarations size
+]
+
+{ #category : 'accessing' }
 RMDAnimatDefinitionNode >> xOffset [
 	^ 0
 ]

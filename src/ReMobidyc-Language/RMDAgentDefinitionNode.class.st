@@ -267,7 +267,7 @@ RMDAgentDefinitionNode >> replaceChildren: aDictionary [
 { #category : 'accessing' }
 RMDAgentDefinitionNode >> totalNumberOfAttributes [
 
-	^ self spatialAttributeDeclarations size + attributeDeclarations size
+	^ attributeDeclarations size
 ]
 
 { #category : 'enumerating' }
