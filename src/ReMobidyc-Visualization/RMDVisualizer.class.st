@@ -2,12 +2,17 @@ Class {
 	#name : 'RMDVisualizer',
 	#superclass : 'Object',
 	#instVars : [
+		'worldExtent',
+		'patchExtent',
+		'xyDivisions',
+		'offset',
+		'scale',
 		'formExtent',
 		'renderers',
 		'formToWrite',
 		'formToRead',
-		'canvas',
-		'interpreter'
+		'interpreter',
+		'baseCanvas'
 	],
 	#category : 'ReMobidyc-Visualization',
 	#package : 'ReMobidyc-Visualization'
@@ -74,6 +79,71 @@ RMDVisualizer >> addRendererFirst: aRMDRenderer [
 	^ aRMDRenderer
 ]
 
+{ #category : 'drawing' }
+RMDVisualizer >> drawImage: aForm forIndividual: anInteger definition: aRMDAnimatDefinitionNode [
+
+	self
+		transform: (self positionOfIndividual: anInteger definition: aRMDAnimatDefinitionNode)
+		do: [ :point :canvas | canvas translucentImage: aForm at: point ]
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> drawPatch: anInteger color: aColor [
+
+	| position |
+	position := self positionOfPatch: anInteger.
+	self
+		transform: position
+		extent: patchExtent
+		do: [ :point :extent :canvas | canvas fillRectangle: (Rectangle center: point extent: extent) color: aColor ]
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> drawPatchGridWidth: aNumber color: aColor [
+
+	self transform: 0.0 @ worldExtent y extent: patchExtent do: [ :origin :extent :canvas |
+			0 to: xyDivisions x do: [ :x |
+					canvas
+						line: x * extent x @ 0.0 + origin
+						to: x * extent x @ (extent y * xyDivisions y) + origin
+						width: aNumber
+						color: aColor ].
+			0 to: xyDivisions y do: [ :y |
+					canvas
+						line: 0.0 @ (y * extent y) + origin
+						to: extent x * xyDivisions x @ (y * extent y) + origin
+						width: aNumber
+						color: aColor ] ]
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> drawPolygon: aCollectionOfPoint color: aColor forIndividual: anInteger definition: aRMDAnimatDefinitionNode [
+
+	self transform: (self positionOfIndividual: anInteger definition: aRMDAnimatDefinitionNode) do: [ :point :canvas |
+			canvas
+				drawPolygon: (aCollectionOfPoint collect: [ :p | point + p ])
+				color: aColor
+				borderWidth: 0
+				borderColor: aColor ]
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> drawRectangleExtent: aNumberOrPoint color: aColor forIndividual: anInteger definition: aRMDAnimatDefinitionNode [
+
+	self
+		transform: (self positionOfIndividual: anInteger definition: aRMDAnimatDefinitionNode)
+		do: [ :point :canvas | canvas fillRectangle: (Rectangle center: point extent: aNumberOrPoint asPoint) color: aColor ]
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> drawWorldColor: aColor [
+
+	self
+		transform: worldExtent * 0.5
+		extent: worldExtent
+		do: [ :center :extent :canvas | canvas fillRectangle: (Rectangle center: center extent: extent) color: aColor ]
+]
+
 { #category : 'accessing' }
 RMDVisualizer >> extent [
 	^ formExtent
@@ -86,7 +156,7 @@ RMDVisualizer >> extent: aPoint [
 	(formToRead isNil or: [ formToRead extent ~= aPoint ]) ifTrue: [ formToRead := Form extent: aPoint depth: 32 ].
 	(formToWrite isNil or: [ formToWrite extent ~= aPoint ]) ifTrue: [
 			formToWrite := Form extent: aPoint depth: 32.
-			canvas := formToWrite getCanvas ]
+			baseCanvas := formToWrite getCanvas ]
 ]
 
 { #category : 'initialization' }
@@ -104,7 +174,31 @@ RMDVisualizer >> interpreter [
 { #category : 'initialization' }
 RMDVisualizer >> interpreter: aRMDInterpreter [
 
-	interpreter := aRMDInterpreter
+	interpreter := aRMDInterpreter.
+	worldExtent := self worldExtentFromInterpreter: aRMDInterpreter.
+	patchExtent := self patchExtentFromInterpreter: aRMDInterpreter.
+	xyDivisions := self xyDivisionsFromInterpreter: aRMDInterpreter.
+	scale := formExtent x asFloat / worldExtent x min: formExtent y asFloat / worldExtent y.
+	offset := formExtent x - (worldExtent x * scale) / 2.0 @ (formExtent y - (formExtent y - (worldExtent y * scale) / 2.0)).
+	renderers do: [ :renderer | renderer initializeWith: aRMDInterpreter ]
+]
+
+{ #category : 'private' }
+RMDVisualizer >> patchExtentFromInterpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'private' }
+RMDVisualizer >> positionOfIndividual: anInteger definition: aRMDAnimatDefinitionNode [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'private' }
+RMDVisualizer >> positionOfPatch: anInteger [
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'adding-removing' }
@@ -130,14 +224,38 @@ RMDVisualizer >> swapForms [
 	form := formToRead.
 	formToRead := formToWrite.
 	formToWrite := form.
-	canvas := formToWrite getCanvas
+	baseCanvas := formToWrite getCanvas
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> transform: aPoint do: aBlock [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'drawing' }
+RMDVisualizer >> transform: aPoint extent: anotherPoint do: aBlock [
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'visualizing' }
 RMDVisualizer >> visualize: aRMDInterpreter [
 
-	canvas fillColor: Color white.
+	baseCanvas fillColor: Color white.
 	renderers do: [ :renderer | renderer renderOn: self ].
 	self swapForms.
 	^ formToRead
+]
+
+{ #category : 'private' }
+RMDVisualizer >> worldExtentFromInterpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'private' }
+RMDVisualizer >> xyDivisionsFromInterpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
 ]
