@@ -181,6 +181,12 @@ RMDAbstract3dSpaceModel >> patchSize [
 	^ patchLength squared * patchVerticalLength
 ]
 
+{ #category : 'accessing' }
+RMDAbstract3dSpaceModel >> patchVerticalLength [
+
+	^ patchVerticalLength
+]
+
 { #category : 'accessing-modeling' }
 RMDAbstract3dSpaceModel >> spatialAttributeDeclarations [
 
@@ -219,6 +225,12 @@ RMDAbstract3dSpaceModel >> xIndexFromPatchOffset: anInteger [
 RMDAbstract3dSpaceModel >> yIndexFromPatchOffset: anInteger [
 
 	^ anInteger \\ zStep // yStep + 1 min: yDivisions max: 1
+]
+
+{ #category : 'accessing' }
+RMDAbstract3dSpaceModel >> zDivisions [
+
+	^ zDivisions
 ]
 
 { #category : 'accessing-memory' }

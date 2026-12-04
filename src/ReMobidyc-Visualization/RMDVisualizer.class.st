@@ -4,7 +4,6 @@ Class {
 	#instVars : [
 		'worldExtent',
 		'patchExtent',
-		'xyDivisions',
 		'offset',
 		'scale',
 		'formExtent',
@@ -12,7 +11,8 @@ Class {
 		'formToWrite',
 		'formToRead',
 		'interpreter',
-		'baseCanvas'
+		'baseCanvas',
+		'divisions'
 	],
 	#category : 'ReMobidyc-Visualization',
 	#package : 'ReMobidyc-Visualization'
@@ -79,6 +79,12 @@ RMDVisualizer >> addRendererFirst: aRMDRenderer [
 	^ aRMDRenderer
 ]
 
+{ #category : 'private' }
+RMDVisualizer >> divisionsFromInterpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'drawing' }
 RMDVisualizer >> drawImage: aForm forIndividual: anInteger definition: aRMDAnimatDefinitionNode [
 
@@ -102,16 +108,16 @@ RMDVisualizer >> drawPatch: anInteger color: aColor [
 RMDVisualizer >> drawPatchGridWidth: aNumber color: aColor [
 
 	self transform: 0.0 @ worldExtent y extent: patchExtent do: [ :origin :extent :canvas |
-			0 to: xyDivisions x do: [ :x |
+			0 to: divisions x do: [ :x |
 					canvas
 						line: x * extent x @ 0.0 + origin
-						to: x * extent x @ (extent y * xyDivisions y) + origin
+						to: x * extent x @ (extent y * divisions y) + origin
 						width: aNumber
 						color: aColor ].
-			0 to: xyDivisions y do: [ :y |
+			0 to: divisions y do: [ :y |
 					canvas
 						line: 0.0 @ (y * extent y) + origin
-						to: extent x * xyDivisions x @ (y * extent y) + origin
+						to: extent x * divisions x @ (y * extent y) + origin
 						width: aNumber
 						color: aColor ] ]
 ]
@@ -177,7 +183,7 @@ RMDVisualizer >> interpreter: aRMDInterpreter [
 	interpreter := aRMDInterpreter.
 	worldExtent := self worldExtentFromInterpreter: aRMDInterpreter.
 	patchExtent := self patchExtentFromInterpreter: aRMDInterpreter.
-	xyDivisions := self xyDivisionsFromInterpreter: aRMDInterpreter.
+	divisions := self divisionsFromInterpreter: aRMDInterpreter.
 	scale := formExtent x asFloat / worldExtent x min: formExtent y asFloat / worldExtent y.
 	offset := formExtent x - (worldExtent x * scale) / 2.0 @ (formExtent y - (formExtent y - (worldExtent y * scale) / 2.0)).
 	renderers do: [ :renderer | renderer initializeWith: aRMDInterpreter ]
@@ -185,6 +191,12 @@ RMDVisualizer >> interpreter: aRMDInterpreter [
 
 { #category : 'private' }
 RMDVisualizer >> patchExtentFromInterpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
+]
+
+{ #category : 'enumerating' }
+RMDVisualizer >> patchesDo: aBlock [
 
 	^ self subclassResponsibility
 ]
@@ -250,12 +262,6 @@ RMDVisualizer >> visualize: aRMDInterpreter [
 
 { #category : 'private' }
 RMDVisualizer >> worldExtentFromInterpreter: aRMDInterpreter [
-
-	^ self subclassResponsibility
-]
-
-{ #category : 'private' }
-RMDVisualizer >> xyDivisionsFromInterpreter: aRMDInterpreter [
 
 	^ self subclassResponsibility
 ]

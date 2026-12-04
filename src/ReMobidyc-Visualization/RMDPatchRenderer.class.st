@@ -79,7 +79,7 @@ RMDPatchRenderer >> isPatchRenderer [
 { #category : 'drawing' }
 RMDPatchRenderer >> renderOn: aRMDVisualizer [
 
-	aRMDVisualizer interpreter patchesDo: [ :patch | self renderPatch: patch on: aRMDVisualizer ].
+	aRMDVisualizer  patchesDo: [ :patch | self renderPatch: patch on: aRMDVisualizer ].
 	aRMDVisualizer drawPatchGridWidth: self borderWidth color: self borderColor
 ]
 

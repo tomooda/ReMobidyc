@@ -6,6 +6,12 @@ Object >> evalIn: aRMDInterpreter [
 ]
 
 { #category : '*ReMobidyc-Interpreter' }
+Object >> isRMD3dPoint [
+
+	^ false
+]
+
+{ #category : '*ReMobidyc-Interpreter' }
 Object >> typecheckIn: aRMDInterpreter [
 	
 ]

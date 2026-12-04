@@ -5,31 +5,22 @@ Class {
 	#package : 'ReMobidyc-Visualization'
 }
 
-{ #category : 'instance creation' }
-RMD2dVisualizer class >> extent: aPoint interpreter: aRMDInterpreter [
+{ #category : 'private' }
+RMD2dVisualizer >> divisionsFromInterpreter: aRMDInterpreter [
 
-	^ self new
-		  extent: aPoint;
-		  interpreter: aRMDInterpreter;
-		  yourself
-]
-
-{ #category : 'instance creation' }
-RMD2dVisualizer class >> sugarScape [
-	^ (self extent: 500 @ 500)
-		addBackgroundRendererColor: Color brown;
-		addPatchRendererColor: Color green
-			alpha: 'here''s grass' asRMDExpression
-			between: '0[kcal]' asRMDExpression
-			and: '1000000[kcal]' asRMDExpression;
-		addAnimatDotRenderer: 'Goat' diameter: 7 color: Color yellow;
-		yourself
+	^ interpreter spaceModel xDivisions @ interpreter spaceModel yDivisions
 ]
 
 { #category : 'private' }
 RMD2dVisualizer >> patchExtentFromInterpreter: aRMDInterpreter [
 
 	^ aRMDInterpreter patchLength asPoint
+]
+
+{ #category : 'enumerating' }
+RMD2dVisualizer >> patchesDo: aBlock [
+
+	interpreter patchesDo: aBlock
 ]
 
 { #category : 'private' }
@@ -67,10 +58,4 @@ RMD2dVisualizer >> transform: aPoint extent: anotherPoint do: aBlock [
 RMD2dVisualizer >> worldExtentFromInterpreter: aRMDInterpreter [
 
 	^ aRMDInterpreter geometryOfWorld extent
-]
-
-{ #category : 'private' }
-RMD2dVisualizer >> xyDivisionsFromInterpreter: aRMDInterpreter [
-
-	^ interpreter spaceModel xDivisions @ interpreter spaceModel yDivisions
 ]

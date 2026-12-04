@@ -51,6 +51,36 @@ RMD3dBox class >> x: x1 y: y1 z: z1 andX: x2 y: y2 z: z2 [
 		  maxZ: (z1 max: z2)
 ]
 
+{ #category : 'arithmetic' }
+RMD3dBox >> * aNumber [
+
+	^ self class
+		  minX: minX * aNumber
+		  minY: minY * aNumber
+		  minZ: minZ * aNumber
+		  maxX: maxX * aNumber
+		  maxY: maxY * aNumber
+		  maxZ: maxZ * aNumber
+]
+
+{ #category : 'accessing' }
+RMD3dBox >> center [
+
+	^ RMD3dPoint x: maxX + minX / 2.0 y: maxY + minY / 2.0 z: maxZ + minZ / 2.0
+]
+
+{ #category : 'accessing' }
+RMD3dBox >> corner [
+
+	^ RMD3dPoint x: maxX y: maxY z: maxZ
+]
+
+{ #category : 'accessing' }
+RMD3dBox >> extent [
+
+	^ RMD3dPoint x: maxX - minX y: maxY - minY z: maxZ - minZ
+]
+
 { #category : 'accessing' }
 RMD3dBox >> maxX [
 
@@ -121,4 +151,16 @@ RMD3dBox >> minZ [
 RMD3dBox >> minZ: aNumber [
 
 	minZ := aNumber
+]
+
+{ #category : 'accessing' }
+RMD3dBox >> origin [
+
+	^ RMD3dPoint x: minX y: minY z: minZ
+]
+
+{ #category : 'accessing' }
+RMD3dBox >> xyRectangle [
+
+	^ Rectangle origin: minX @ minY corner: maxX @ maxY
 ]

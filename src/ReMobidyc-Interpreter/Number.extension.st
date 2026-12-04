@@ -8,6 +8,12 @@ Number >> =~= aNumber [
 ]
 
 { #category : '*ReMobidyc-Interpreter' }
+Number >> asRMD3dPoint [
+
+	^ RMD3dPoint x: self y: self z: self
+]
+
+{ #category : '*ReMobidyc-Interpreter' }
 Number >> ifNanOrInfinite: aBlock [
 
 	
