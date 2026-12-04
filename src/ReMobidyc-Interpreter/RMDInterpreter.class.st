@@ -69,31 +69,10 @@ RMDInterpreter >> basicStepSimulation [
 						  ifTrue: [ memory time: memory time + 1 ]
 						  ifFalse: [
 								  self performTasks.
-								  self bounceOutOfBoundsAnimats.
+								  self confineAnimats.
 								  self tick ].
 					  self announceTimeChanged.
 					  true ] ]
-]
-
-{ #category : 'private' }
-RMDInterpreter >> bounceOutOfBoundsAnimats [
-
-	simulationModel animatDefinitionsDo: [ :animatDef | 
-		| xOffset yOffset |
-		xOffset := animatDef attributeOffsetAt: 'x' ifAbsent: [ 
-			           ^ RMDUndefinedAttributeError signal:
-				             (RMDAttributeVariableNode identifier: 'x' agent: nil) ].
-		yOffset := animatDef attributeOffsetAt: 'y' ifAbsent: [ 
-			           ^ RMDUndefinedAttributeError signal:
-				             (RMDAttributeVariableNode identifier: 'y' agent: nil) ].
-		memory animatsOf: animatDef identifier do: [ :individual | 
-			memory
-				nextAndDeltaAt: individual + xOffset
-				between: simulationModel west
-				and: simulationModel east;
-				nextAndDeltaAt: individual + yOffset
-				between: simulationModel south
-				and: simulationModel north ] ]
 ]
 
 { #category : 'directives' }
@@ -134,6 +113,12 @@ RMDInterpreter >> changeStage: animatString [
 			- 1
 		do: [ :slot | memory nextAt: slot put: nil ].
 	^ newIndividual
+]
+
+{ #category : 'simulating' }
+RMDInterpreter >> confineAnimats [
+
+	spaceModel confineAnimats: simulationModel memory: memory
 ]
 
 { #category : 'simulating' }
@@ -202,7 +187,7 @@ RMDInterpreter >> exportAPNG: aFileReference extent: aPoint [
 								[ self time < self duration ] whileTrue: [
 										writer nextPutImage: ((visualizer visualize: self) scaledToSize: aPoint).
 										self performTasks.
-										self bounceOutOfBoundsAnimats.
+										self confineAnimats.
 										self tick.
 										progress value: self time ] ].
 					writer nextPutImage: (visualizer visualize: self) ] ensure: [ writer close ] ] ] ensure: [ self time: oldTime ]
@@ -788,7 +773,7 @@ RMDInterpreter >> time: aNumber [
 				memory time: lastTime.
 				[ memory time < newTime ] whileTrue: [
 					self performTasks.
-					self bounceOutOfBoundsAnimats.
+					self confineAnimats.
 					self tick ] ] ]
 		ifFalse: [ memory time: newTime ].
 	self announceTimeChanged

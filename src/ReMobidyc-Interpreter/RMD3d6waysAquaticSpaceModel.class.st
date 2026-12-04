@@ -40,3 +40,9 @@ RMD3d6waysAquaticSpaceModel >> neighborsFromPatchOffset: anInteger patchOffsetsA
 					0.0.
 					patchVerticalLength } ]
 ]
+
+{ #category : 'class access' }
+RMD3d6waysAquaticSpaceModel >> visualizerClass [
+
+	^ RMD3dTopViewVisualizer
+]

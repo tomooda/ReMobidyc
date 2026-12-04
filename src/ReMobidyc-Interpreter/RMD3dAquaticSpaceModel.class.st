@@ -18,6 +18,27 @@ RMD3dAquaticSpaceModel >> ceiling [
 	^ 0.0
 ]
 
+{ #category : 'operations-geometry' }
+RMD3dAquaticSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory [
+
+	aRMDSimulationModel animatDefinitionsDo: [ :animatDef |
+			| xOffset yOffset zOffset |
+			xOffset := animatDef
+				           attributeOffsetAt: 'x'
+				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'x' agent: nil) ].
+			yOffset := animatDef
+				           attributeOffsetAt: 'y'
+				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'y' agent: nil) ].
+			zOffset := animatDef
+				           attributeOffsetAt: 'z'
+				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'z' agent: nil) ].
+			aRMDMemory animatsOf: animatDef identifier do: [ :individual |
+					aRMDMemory
+						nextAndDeltaAt: individual + xOffset between: aRMDSimulationModel west and: aRMDSimulationModel east;
+						nextAndDeltaAt: individual + yOffset between: aRMDSimulationModel south and: aRMDSimulationModel north;
+						nextAndDeltaAt: individual + zOffset between: aRMDSimulationModel ceiling and: aRMDSimulationModel floor ] ]
+]
+
 { #category : 'accessing-structure' }
 RMD3dAquaticSpaceModel >> downOfPatchOffset: anInteger do: aBlock [
 

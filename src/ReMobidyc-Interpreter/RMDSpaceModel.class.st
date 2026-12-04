@@ -33,6 +33,12 @@ RMDSpaceModel >> centerYFromPatchOffset: anInteger [
 	^ (self yIndexFromPatchOffset: anInteger) asFloat - 0.5 * patchLength
 ]
 
+{ #category : 'operations-geometry' }
+RMDSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'accessing-geometry' }
 RMDSpaceModel >> dimension [
 

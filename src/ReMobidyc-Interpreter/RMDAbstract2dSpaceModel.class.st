@@ -23,6 +23,23 @@ RMDAbstract2dSpaceModel class >> squarePatches: xDivisions by: yDivisions length
 		  yourself
 ]
 
+{ #category : 'operations-geometry' }
+RMDAbstract2dSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory [
+
+	aRMDSimulationModel animatDefinitionsDo: [ :animatDef |
+			| xOffset yOffset |
+			xOffset := animatDef
+				           attributeOffsetAt: 'x'
+				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'x' agent: nil) ].
+			yOffset := animatDef
+				           attributeOffsetAt: 'y'
+				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'y' agent: nil) ].
+			aRMDMemory animatsOf: animatDef identifier do: [ :individual |
+					aRMDMemory
+						nextAndDeltaAt: individual + xOffset between: aRMDSimulationModel west and: aRMDSimulationModel east;
+						nextAndDeltaAt: individual + yOffset between: aRMDSimulationModel south and: aRMDSimulationModel north ] ]
+]
+
 { #category : 'accessing-geometry' }
 RMDAbstract2dSpaceModel >> dimension [
 

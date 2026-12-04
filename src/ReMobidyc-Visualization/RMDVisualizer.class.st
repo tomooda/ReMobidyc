@@ -18,6 +18,15 @@ Class {
 	#package : 'ReMobidyc-Visualization'
 }
 
+{ #category : 'instance creation' }
+RMDVisualizer class >> extent: aPoint interpreter: aRMDInterpreter [
+
+	^ self new
+		  extent: aPoint;
+		  interpreter: aRMDInterpreter;
+		  yourself
+]
+
 { #category : 'adding-removing' }
 RMDVisualizer >> addAnimatDotRenderer: aString diameter: aNumber color: aColor [
 
