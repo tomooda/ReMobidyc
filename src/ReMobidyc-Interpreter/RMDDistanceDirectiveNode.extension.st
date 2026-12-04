@@ -16,24 +16,10 @@ RMDDistanceDirectiveNode >> evalIn: aRMDInterpreter [
 RMDDistanceDirectiveNode >> typecheckIn: aRMDInterpreter [
 
 	| t |
-	t := RMDType unit: aRMDInterpreter patchLengthUnit.
-	self
-		typecheck: (RMDAttributeVariableNode identifier: 'x' agent: nil)
-		with: t
-		in: aRMDInterpreter.
-	self
-		typecheck: (RMDAttributeVariableNode identifier: 'y' agent: nil)
-		with: t
-		in: aRMDInterpreter.
-	self
-		typecheck:
-		(RMDAttributeVariableNode identifier: 'x' agent: agentIdentifier)
-		with: t
-		in: aRMDInterpreter.
-	self
-		typecheck:
-		(RMDAttributeVariableNode identifier: 'y' agent: agentIdentifier)
-		with: t
-		in: aRMDInterpreter.
+	t := RMDType length.
+	self typecheck: (RMDAttributeVariableNode identifier: 'x' agent: nil) with: t in: aRMDInterpreter.
+	self typecheck: (RMDAttributeVariableNode identifier: 'y' agent: nil) with: t in: aRMDInterpreter.
+	self typecheck: (RMDAttributeVariableNode identifier: 'x' agent: agentIdentifier) with: t in: aRMDInterpreter.
+	self typecheck: (RMDAttributeVariableNode identifier: 'y' agent: agentIdentifier) with: t in: aRMDInterpreter.
 	^ t
 ]

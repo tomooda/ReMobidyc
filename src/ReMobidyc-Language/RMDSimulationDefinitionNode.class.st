@@ -168,6 +168,12 @@ RMDSimulationDefinitionNode >> replaceChildren: aDictionary [
 ]
 
 { #category : 'accessing' }
+RMDSimulationDefinitionNode >> spaceModel [
+
+	^ patchInitializer spaceModel
+]
+
+{ #category : 'accessing' }
 RMDSimulationDefinitionNode >> timeDefinition [
 	^ timeDefinition
 ]

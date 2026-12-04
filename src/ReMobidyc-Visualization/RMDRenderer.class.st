@@ -74,15 +74,6 @@ RMDRenderer >> name [
 	^ self subclassResponsibility 
 ]
 
-{ #category : 'private' }
-RMDRenderer >> pointFromX: modelX y: modelY interpreter: aRMDInterpreter scale: scale [
-
-	| patchLength |
-	patchLength := aRMDInterpreter patchLength.
-	^ modelX / patchLength * scale
-	  @ (aRMDInterpreter simulationModel patchYDivisions asFloat - (modelY / aRMDInterpreter patchLength) * scale)
-]
-
 { #category : 'printing' }
 RMDRenderer >> printColor: c on: aStream [
 

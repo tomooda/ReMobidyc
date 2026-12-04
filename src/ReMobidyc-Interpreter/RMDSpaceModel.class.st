@@ -3,11 +3,12 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'patchLength',
+		'patchLengthUnit',
+		'xDivisions',
 		'yDivisions',
 		'patchMemorySize',
-		'xDivisions',
-		'yStep',
 		'xStep',
+		'yStep',
 		'spatialAttributeDeclarations'
 	],
 	#category : 'ReMobidyc-Interpreter-Space',
@@ -151,6 +152,12 @@ RMDSpaceModel >> numberOfPatches [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> patchArea [
+
+	^ patchLength squared
+]
+
 { #category : 'enumerating-geometry' }
 RMDSpaceModel >> patchInfoFromPatchOffset: anInteger do: aBlock [
 
@@ -173,6 +180,18 @@ RMDSpaceModel >> patchLength [
 RMDSpaceModel >> patchLength: aNumber [
 
 	patchLength := aNumber
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> patchLengthUnit [
+
+	^ patchLengthUnit
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> patchLengthUnit: aRMDUnit [
+
+	patchLengthUnit := aRMDUnit
 ]
 
 { #category : 'accessing-geometry' }
@@ -206,6 +225,12 @@ RMDSpaceModel >> patchSize [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'operations-animat' }
+RMDSpaceModel >> randomPlaceIndividual: anInteger definition: aRMDAnimatDefinition interpreter: aRMDInterpreter [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'accessing-geometry' }
 RMDSpaceModel >> south [
 
@@ -222,8 +247,8 @@ RMDSpaceModel >> southOfPatchOffset: anInteger do: aBlock [
 RMDSpaceModel >> spatialAttributeDeclarations [
 
 	^ {
-		  (RMDAttributeDeclarationNode identifier: 'x' unit: RMDUnit m).
-		  (RMDAttributeDeclarationNode identifier: 'y' unit: RMDUnit m) }
+		  (RMDAttributeDeclarationNode identifier: 'x' unit: patchLengthUnit).
+		  (RMDAttributeDeclarationNode identifier: 'y' unit: patchLengthUnit) }
 ]
 
 { #category : 'accessing-memory' }
@@ -255,6 +280,12 @@ RMDSpaceModel >> west [
 RMDSpaceModel >> westOfPatchOffset: anInteger do: aBlock [
 
 	(self xIndexFromPatchOffset: anInteger) > 1 ifTrue: [ aBlock value: anInteger - xStep ]
+]
+
+{ #category : 'accessing-geometry' }
+RMDSpaceModel >> worldSize [
+
+	^ self patchSize * self numberOfPatches
 ]
 
 { #category : 'accessing-structure' }

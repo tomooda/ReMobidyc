@@ -217,6 +217,16 @@ RMDPatchInitializerNode >> size: aRMDLiteralNode [
 ]
 
 { #category : 'accessing' }
+RMDPatchInitializerNode >> spaceModel [
+
+	^ RMD2d4waysSpaceModel
+		  squarePatches: self xDivisions
+		  by: self yDivisions
+		  length: self length
+		  unit: self size unit
+]
+
+{ #category : 'accessing' }
 RMDPatchInitializerNode >> xDivisions [
 	^ xDivisions
 ]

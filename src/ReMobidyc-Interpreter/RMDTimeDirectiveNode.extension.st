@@ -9,5 +9,5 @@ RMDTimeDirectiveNode >> evalIn: aRMDInterpreter [
 { #category : '*ReMobidyc-Interpreter' }
 RMDTimeDirectiveNode >> typecheckIn: aRMDInterpreter [
 
-	^ type := RMDType unit: aRMDInterpreter durationUnit
+	^ type := RMDType time
 ]

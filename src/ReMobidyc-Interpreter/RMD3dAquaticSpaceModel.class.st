@@ -6,6 +6,20 @@ Class {
 	#tag : 'Space'
 }
 
+{ #category : 'instance creation' }
+RMD3dAquaticSpaceModel class >> cuboidPatches: xDivisions by: yDivisions by: zDivisions length: patchLength unit: aRMDUnit depth: patchVerticalLength unit: patchVerticalLengthUnit [
+
+	^ self new
+		  patchLength: patchLength;
+		  patchLengthUnit: aRMDUnit;
+		  patchVerticalLength: patchVerticalLength;
+		  patchVerticalLengthUnit: patchVerticalLengthUnit;
+		  xDivisions: xDivisions;
+		  yDivisions: yDivisions;
+		  zDivisions: zDivisions;
+		  yourself
+]
+
 { #category : 'testing' }
 RMD3dAquaticSpaceModel class >> isAbstract [
 
@@ -21,6 +35,13 @@ RMD3dAquaticSpaceModel >> ceiling [
 { #category : 'operations-geometry' }
 RMD3dAquaticSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory [
 
+	| north south east west floor ceiling |
+	north := self north.
+	south := self south.
+	east := self east.
+	west := self west.
+	floor := self floor.
+	ceiling := self ceiling.
 	aRMDSimulationModel animatDefinitionsDo: [ :animatDef |
 			| xOffset yOffset zOffset |
 			xOffset := animatDef
@@ -34,9 +55,9 @@ RMD3dAquaticSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory
 				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'z' agent: nil) ].
 			aRMDMemory animatsOf: animatDef identifier do: [ :individual |
 					aRMDMemory
-						nextAndDeltaAt: individual + xOffset between: aRMDSimulationModel west and: aRMDSimulationModel east;
-						nextAndDeltaAt: individual + yOffset between: aRMDSimulationModel south and: aRMDSimulationModel north;
-						nextAndDeltaAt: individual + zOffset between: aRMDSimulationModel ceiling and: aRMDSimulationModel floor ] ]
+						nextAndDeltaAt: individual + xOffset between: west and: east;
+						nextAndDeltaAt: individual + yOffset between: south and: north;
+						nextAndDeltaAt: individual + zOffset between: ceiling and: floor ] ]
 ]
 
 { #category : 'accessing-structure' }

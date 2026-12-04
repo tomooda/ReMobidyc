@@ -3,6 +3,7 @@ Class {
 	#superclass : 'RMDSpaceModel',
 	#instVars : [
 		'patchVerticalLength',
+		'patchVerticalLengthUnit',
 		'zDivisions',
 		'zStep'
 	],
@@ -100,6 +101,7 @@ RMDAbstract3dSpaceModel >> initialize [
 
 	super initialize.
 	patchVerticalLength := 1.0.
+	patchVerticalLengthUnit := RMDUnit m.
 	zDivisions := 1.
 	zStep := 1
 ]
@@ -130,18 +132,18 @@ RMDAbstract3dSpaceModel >> numberOfPatches [
 { #category : 'accessing-geometry' }
 RMDAbstract3dSpaceModel >> patchInfoFromPatchOffset: anInteger do: aBlock [
 
-	aBlock value: 'center x' value: (self centerXFromPatchOffset: anInteger).
-	aBlock value: 'center y' value: (self centerYFromPatchOffset: anInteger).
-	aBlock value: 'center z' value: (self centerZFromPatchOffset: anInteger)
+	aBlock value: 'center x' value: patchLengthUnit value: (self centerXFromPatchOffset: anInteger).
+	aBlock value: 'center y' value: patchLengthUnit value: (self centerYFromPatchOffset: anInteger).
+	aBlock value: 'center z' value: patchVerticalLengthUnit value: (self centerZFromPatchOffset: anInteger)
 ]
 
 { #category : 'accessing-geometry' }
 RMDAbstract3dSpaceModel >> patchInfoKeysDo: aBlock [
 
 	aBlock
-		value: 'center x';
-		value: 'center y';
-		value: 'center z'
+		value: 'center x' value: patchLengthUnit;
+		value: 'center y' value: patchLengthUnit;
+		value: 'center z' value: patchVerticalLengthUnit
 ]
 
 { #category : 'accessing-memory' }
@@ -181,19 +183,49 @@ RMDAbstract3dSpaceModel >> patchSize [
 	^ patchLength squared * patchVerticalLength
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing-geometry' }
 RMDAbstract3dSpaceModel >> patchVerticalLength [
 
 	^ patchVerticalLength
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> patchVerticalLength: aNumber [
+
+	patchVerticalLength := aNumber
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> patchVerticalLengthUnit [
+
+	^ patchVerticalLengthUnit
+]
+
+{ #category : 'accessing-geometry' }
+RMDAbstract3dSpaceModel >> patchVerticalLengthUnit: aRMDUnit [
+
+	patchVerticalLengthUnit := aRMDUnit
+]
+
+{ #category : 'operations-animat' }
+RMDAbstract3dSpaceModel >> randomPlaceIndividual: anInteger definition: aRMDAnimatDefinition interpreter: aRMDInterpreter [
+
+	aRMDInterpreter
+		writeNext: aRMDInterpreter random * patchLength * xDivisions
+		to: anInteger + (aRMDAnimatDefinition offsetAt: 'x' ifAbsent: [ ^ RMDUndefinedAttributeError signal: self ]);
+		writeNext: aRMDInterpreter random * patchLength * yDivisions
+		to: anInteger + (aRMDAnimatDefinition offsetAt: 'y' ifAbsent: [ ^ RMDUndefinedAttributeError signal: self ]);
+		writeNext: aRMDInterpreter random * patchVerticalLength * zDivisions
+		to: anInteger + (aRMDAnimatDefinition offsetAt: 'z' ifAbsent: [ ^ RMDUndefinedAttributeError signal: self ])
 ]
 
 { #category : 'accessing-modeling' }
 RMDAbstract3dSpaceModel >> spatialAttributeDeclarations [
 
 	^ {
-		  (RMDAttributeDeclarationNode identifier: 'x' unit: RMDUnit m).
-		  (RMDAttributeDeclarationNode identifier: 'y' unit: RMDUnit m).
-		  (RMDAttributeDeclarationNode identifier: 'z' unit: RMDUnit m) }
+		  (RMDAttributeDeclarationNode identifier: 'x' unit: patchLengthUnit).
+		  (RMDAttributeDeclarationNode identifier: 'y' unit: patchLengthUnit).
+		  (RMDAttributeDeclarationNode identifier: 'z' unit: patchVerticalLengthUnit) }
 ]
 
 { #category : 'accessing-memory' }
@@ -227,10 +259,16 @@ RMDAbstract3dSpaceModel >> yIndexFromPatchOffset: anInteger [
 	^ anInteger \\ zStep // yStep + 1 min: yDivisions max: 1
 ]
 
-{ #category : 'accessing' }
+{ #category : 'accessing-structure' }
 RMDAbstract3dSpaceModel >> zDivisions [
 
 	^ zDivisions
+]
+
+{ #category : 'accessing-structure' }
+RMDAbstract3dSpaceModel >> zDivisions: anInteger [
+
+	zDivisions := anInteger
 ]
 
 { #category : 'accessing-memory' }

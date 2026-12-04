@@ -13,19 +13,24 @@ RMDAbstract2dSpaceModel class >> isAbstract [
 ]
 
 { #category : 'instance creation' }
-RMDAbstract2dSpaceModel class >> squarePatches: xDivisions by: yDivisions length: patchLength numAttributes: patchSize [
+RMDAbstract2dSpaceModel class >> squarePatches: xDivisions by: yDivisions length: patchLength unit: aRMDUnit [
 
 	^ self new
 		  patchLength: patchLength;
+		  patchLengthUnit: aRMDUnit;
 		  xDivisions: xDivisions;
 		  yDivisions: yDivisions;
-		  patchMemorySize: patchSize;
 		  yourself
 ]
 
 { #category : 'operations-geometry' }
 RMDAbstract2dSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemory [
 
+	| north south east west |
+	north := self north.
+	south := self south.
+	east := self east.
+	west := self west.
 	aRMDSimulationModel animatDefinitionsDo: [ :animatDef |
 			| xOffset yOffset |
 			xOffset := animatDef
@@ -36,8 +41,8 @@ RMDAbstract2dSpaceModel >> confineAnimats: aRMDSimulationModel memory: aRMDMemor
 				           ifAbsent: [ ^ RMDUndefinedAttributeError signal: (RMDAttributeVariableNode identifier: 'y' agent: nil) ].
 			aRMDMemory animatsOf: animatDef identifier do: [ :individual |
 					aRMDMemory
-						nextAndDeltaAt: individual + xOffset between: aRMDSimulationModel west and: aRMDSimulationModel east;
-						nextAndDeltaAt: individual + yOffset between: aRMDSimulationModel south and: aRMDSimulationModel north ] ]
+						nextAndDeltaAt: individual + xOffset between: west and: east;
+						nextAndDeltaAt: individual + yOffset between: south and: north ] ]
 ]
 
 { #category : 'accessing-geometry' }
@@ -90,16 +95,16 @@ RMDAbstract2dSpaceModel >> numberOfPatches [
 { #category : 'accessing-geometry' }
 RMDAbstract2dSpaceModel >> patchInfoFromPatchOffset: anInteger do: aBlock [
 
-	aBlock value: 'center x' value: (self centerXFromPatchOffset: anInteger).
-	aBlock value: 'center y' value: (self centerYFromPatchOffset: anInteger)
+	aBlock value: 'center x' value: patchLengthUnit value: (self centerXFromPatchOffset: anInteger).
+	aBlock value: 'center y' value: patchLengthUnit value: (self centerYFromPatchOffset: anInteger)
 ]
 
 { #category : 'accessing-geometry' }
 RMDAbstract2dSpaceModel >> patchInfoKeysDo: aBlock [
 
 	aBlock
-		value: 'center x';
-		value: 'center y'
+		value: 'center x' value: patchLengthUnit;
+		value: 'center y' value: patchLengthUnit
 ]
 
 { #category : 'accessing-memory' }
@@ -139,6 +144,16 @@ RMDAbstract2dSpaceModel >> patchOffsetsAndCentroidsDo: aBlock [
 RMDAbstract2dSpaceModel >> patchSize [
 
 	^ patchLength squared
+]
+
+{ #category : 'operations-animat' }
+RMDAbstract2dSpaceModel >> randomPlaceIndividual: anInteger definition: aRMDAnimatDefinition interpreter: aRMDInterpreter [
+
+	aRMDInterpreter
+		writeNext: aRMDInterpreter random * patchLength * xDivisions
+		to: anInteger + (aRMDAnimatDefinition offsetAt: 'x' ifAbsent: [ ^ RMDUndefinedAttributeError signal: self ]);
+		writeNext: aRMDInterpreter random * patchLength * yDivisions
+		to: anInteger + (aRMDAnimatDefinition offsetAt: 'y' ifAbsent: [ ^ RMDUndefinedAttributeError signal: self ])
 ]
 
 { #category : 'accessing-memory' }

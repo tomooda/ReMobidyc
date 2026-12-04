@@ -304,33 +304,6 @@ World with
 ]
 
 { #category : 'tests' }
-RMDSimulationModelTest >> testEast [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model east closeTo: 50
-]
-
-{ #category : 'tests' }
 RMDSimulationModelTest >> testInstantiateWithMetaParameters [
 
 	| sim sim1 |
@@ -416,33 +389,6 @@ RMDSimulationModelTest >> testLoadAnimatDefinition [
 ]
 
 { #category : 'tests' }
-RMDSimulationModelTest >> testNorth [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model north closeTo: 60
-]
-
-{ #category : 'tests' }
 RMDSimulationModelTest >> testPatchDefinition [
 
 	| patch |
@@ -483,110 +429,6 @@ World with
 				parse:
 					'5 x 6 of 10 [m] Patch with
     grass = uniform 1000[kcal] to 5000[kcal]')
-]
-
-{ #category : 'tests' }
-RMDSimulationModelTest >> testPatchLength [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model patchLength closeTo: 10.0.
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 400 [m^2] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model patchLength closeTo: 20.0.
-
-]
-
-{ #category : 'tests' }
-RMDSimulationModelTest >> testPatchXDivisions [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model patchXDivisions equals: 5
-]
-
-{ #category : 'tests' }
-RMDSimulationModelTest >> testPatchYDivisions [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model patchYDivisions equals: 6
 ]
 
 { #category : 'tests' }
@@ -637,33 +479,6 @@ World with
 	self assert: sim isSimulationDefinitionNode.
 	model simulationDefinition: sim.
 	self assert: model simulationDefinition equals: sim
-]
-
-{ #category : 'tests' }
-RMDSimulationModelTest >> testSouth [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model south closeTo: 0
 ]
 
 { #category : 'tests' }
@@ -737,33 +552,6 @@ where
 	self
 		assert: model taskNames
 		equals: #('Goat walk' 'Goat eat' 'Wolf walk') asSortedCollection
-]
-
-{ #category : 'tests' }
-RMDSimulationModelTest >> testWest [
-	| sim |
-	sim := parser simulationDefinition end
-		parse:
-			'
-Simulation with
-	during 300[day] by 0.5[day]
-World with
-	temperature = 30 [DegreeC]
-5 x 6 of 10 [m] Patch with
-    grass = uniform 1000[kcal] to 5000[kcal]
-10 Goat with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day]
-2 Wolf with
-    x = uniform 0[m] to 50[m]
-    y = uniform 0[m] to 50[m]
-    blood_sugar = 1000[kcal]
-    age = 0[day].' trim.
-	self assert: sim isSimulationDefinitionNode.
-	model simulationDefinition: sim.
-	self assert: model west closeTo: 0
 ]
 
 { #category : 'tests' }

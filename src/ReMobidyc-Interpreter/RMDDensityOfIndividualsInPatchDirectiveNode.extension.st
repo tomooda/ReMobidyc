@@ -3,12 +3,11 @@ Extension { #name : 'RMDDensityOfIndividualsInPatchDirectiveNode' }
 { #category : '*ReMobidyc-Interpreter' }
 RMDDensityOfIndividualsInPatchDirectiveNode >> evalIn: aRMDInterpreter [
 
-	| area |
-	area := aRMDInterpreter patchArea.
-	^ area = 0.0
+	| size |
+	size := aRMDInterpreter patchSize.
+	^ size = 0.0
 		  ifTrue: [ 0.0 ]
-		  ifFalse: [ 
-		  (aRMDInterpreter numberOfIndividualsInPatch: animatName) / area ]
+		  ifFalse: [ (aRMDInterpreter numberOfIndividualsInPatch: animatName) / size ]
 ]
 
 { #category : '*ReMobidyc-Interpreter' }
@@ -16,7 +15,6 @@ RMDDensityOfIndividualsInPatchDirectiveNode >> typecheckIn: aRMDInterpreter [
 
 	aRMDInterpreter simulationModel
 		stagesOf: animatName
-		do: [ :animatDef |
-			^ type := RMDType unit: aRMDInterpreter patchLengthUnit ** -2 ].
+		do: [ :animatDef | ^ type := RMDType noDimension / aRMDInterpreter spaceModel dimension ].
 	^ RMDUndefinedAnimatError on: animatName
 ]

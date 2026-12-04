@@ -436,11 +436,6 @@ RMDSimulationModel >> durationUnit [
 	^ simulationDefinition timeDefinition duration unit
 ]
 
-{ #category : 'accessing - patch' }
-RMDSimulationModel >> east [
-	^ self patchLength * self patchXDivisions
-]
-
 { #category : 'exporting/importing' }
 RMDSimulationModel >> exportActions: aFileReference [
 
@@ -918,16 +913,6 @@ RMDSimulationModel >> name: aString [
 	metadata name: aString
 ]
 
-{ #category : 'accessing - patch' }
-RMDSimulationModel >> north [
-	^ self patchLength * self patchYDivisions
-]
-
-{ #category : 'accessing - patch' }
-RMDSimulationModel >> patchArea [
-	^ self patchLength squared
-]
-
 { #category : 'accessing - definitions' }
 RMDSimulationModel >> patchDefinition [
 	^ patchDefinition
@@ -1188,18 +1173,15 @@ RMDSimulationModel >> simulationDefinition: aRMDSimulationDefinition [
 ]
 
 { #category : 'accessing - patch' }
-RMDSimulationModel >> south [
-	^ 0.0
-]
-
-{ #category : 'accessing - patch' }
 RMDSimulationModel >> spaceModel [
 
-	^ RMD2d4waysSpaceModel
-		  squarePatches: self patchXDivisions
-		  by: self patchYDivisions
-		  length: self patchLength
-		  numAttributes: self patchDefinition totalNumberOfAttributes
+	^ (RMD2d4waysSpaceModel
+		   squarePatches: self patchXDivisions
+		   by: self patchYDivisions
+		   length: self patchLength
+		   unit: self patchLengthUnit)
+		  patchMemorySize: self patchDefinition totalNumberOfAttributes;
+		  yourself
 ]
 
 { #category : 'accessing - definitions' }
@@ -1348,17 +1330,6 @@ RMDSimulationModel >> variability [
 RMDSimulationModel >> variability: aRMDVariabilityNode [
 
 	variability := aRMDVariabilityNode
-]
-
-{ #category : 'accessing - patch' }
-RMDSimulationModel >> west [
-	^ 0.0
-]
-
-{ #category : 'accessing - patch' }
-RMDSimulationModel >> worldArea [
-
-	^ self patchArea * self patchXDivisions * self patchYDivisions
 ]
 
 { #category : 'accessing - definitions' }

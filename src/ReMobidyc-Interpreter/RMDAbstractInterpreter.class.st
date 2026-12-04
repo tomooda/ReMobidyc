@@ -99,12 +99,6 @@ RMDAbstractInterpreter >> name [
 			  nextPutAll: ']' ]
 ]
 
-{ #category : 'accessing - definitions' }
-RMDAbstractInterpreter >> patchLengthUnit [
-
-	^ simulationModel patchLengthUnit
-]
-
 { #category : 'private' }
 RMDAbstractInterpreter >> setContext: aRMDContext [
 	context := aRMDContext

@@ -227,9 +227,8 @@ RMDAttributeByTimeTabular >> updateColumns [
 								 stream nextPut: (RMDTimeColumn unit: model durationUnit).
 								 agentDropList selectedItem ifNotNil: [ :agentDefinition |
 										 agentDefinition isPatchDefinitionNode ifTrue: [
-												 model spaceModel patchInfoKeysDo: [ :var |
-													 stream nextPut:
-														 (RMDAttributeColumn attribute: (RMDAttributeDeclarationNode identifier: var unit: model patchLengthUnit)) ] ].
+												 model spaceModel patchInfoKeysDo: [ :var :unit |
+													 stream nextPut: (RMDAttributeColumn attribute: (RMDAttributeDeclarationNode identifier: var unit: unit)) ] ].
 										 agentDefinition isAnimatDefinitionNode ifTrue: [ stream nextPut: RMDIdColumn new ].
 										 agentDefinition allAttributeDeclarationsDo: [ :attributeDecl |
 											 stream nextPut: (RMDAttributeColumn attribute: attributeDecl) ] ] ] ] ])
@@ -263,7 +262,7 @@ RMDAttributeByTimeTabular >> updateRows [
 																							 row := Dictionary new.
 																							 row at: #time put: time * metaInterpreter simulationModel deltaTime.
 																							 row at: 'id' put: patch.
-																							 interpreter patchInfo: patch do: [ :var :val | row at: var put: val ].
+																							 interpreter patchInfo: patch do: [ :var :unit :val | row at: var put: val ].
 																							 agentDefinition attributeOffsetsDo: [ :attribute :offset |
 																									 row at: attribute put: (memory at: patch + offset) ].
 																							 stream nextPut: row ] ].

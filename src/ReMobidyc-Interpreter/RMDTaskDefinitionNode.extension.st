@@ -32,8 +32,8 @@ RMDTaskDefinitionNode >> evalWithAllObjectsIn: aRMDInterpreter [
 		               ifAbsent: [
 		               ^ RMDUndefinedAnimatError signal: objectIdentifier ].
 	interactionSpace := RMDInteractionSpace
-		                    width: aRMDInterpreter simulationModel north
-		                    height: aRMDInterpreter simulationModel east
+		                    width: aRMDInterpreter spaceModel north
+		                    height: aRMDInterpreter spaceModel east
 		                    range: range numeric.
 	aRMDInterpreter individualsOf: objectAgent do: [ :objectAnimat |
 			aRMDInterpreter
@@ -76,45 +76,34 @@ RMDTaskDefinitionNode >> evalWithNearestObjectIn: aRMDInterpreter [
 		            ifFalse: [ nil ].
 	subjectAgent := aRMDInterpreter simulationModel
 		                agentDefinitionAt: subjectIdentifier
-		                ifAbsent: [
-		                ^ RMDUndefinedAnimatError signal: subjectIdentifier ].
+		                ifAbsent: [ ^ RMDUndefinedAnimatError signal: subjectIdentifier ].
 	objectAgent := aRMDInterpreter simulationModel
 		               animatDefinitionAt: objectIdentifier
-		               ifAbsent: [
-		               ^ RMDUndefinedAnimatError signal: objectIdentifier ].
+		               ifAbsent: [ ^ RMDUndefinedAnimatError signal: objectIdentifier ].
 	interactionSpace := RMDInteractionSpace
-		                    width: aRMDInterpreter simulationModel north
-		                    height: aRMDInterpreter simulationModel east
+		                    width: aRMDInterpreter spaceModel north
+		                    height: aRMDInterpreter spaceModel east
 		                    range: range numeric.
 	aRMDInterpreter individualsOf: objectAgent do: [ :objectAnimat |
-			aRMDInterpreter
-				withObserverContextWithSubject: objectAnimat
-				definition: objectAgent
-				do: [
-						| x y |
-						x := aRMDInterpreter my: 'x'.
-						y := aRMDInterpreter my: 'y'.
-						interactionSpace add: objectAnimat x: x y: y ] ].
+			aRMDInterpreter withObserverContextWithSubject: objectAnimat definition: objectAgent do: [
+					| x y |
+					x := aRMDInterpreter my: 'x'.
+					y := aRMDInterpreter my: 'y'.
+					interactionSpace add: objectAnimat x: x y: y ] ].
 	aRMDInterpreter individualsOf: subjectAgent do: [ :subjectAnimat |
 			| subjectX subjectY |
-			aRMDInterpreter
-				withObserverContextWithSubject: subjectAnimat
-				definition: subjectAgent
-				do: [
-						subjectX := aRMDInterpreter my: 'x'.
-						subjectY := aRMDInterpreter my: 'y' ].
-			interactionSpace
-				nearestAnimatAroundX: subjectX
-				y: subjectY
-				do: [ :objectAnimat |
-						aRMDInterpreter
-							withActionContextWith: specializedAction
-							subject: subjectAnimat
-							definition: subjectAgent
-							object: objectAnimat
-							definition: objectAgent
-							taskHash: taskHash
-							do: [ specializedAction evalIn: aRMDInterpreter ] ] ]
+			aRMDInterpreter withObserverContextWithSubject: subjectAnimat definition: subjectAgent do: [
+					subjectX := aRMDInterpreter my: 'x'.
+					subjectY := aRMDInterpreter my: 'y' ].
+			interactionSpace nearestAnimatAroundX: subjectX y: subjectY do: [ :objectAnimat |
+					aRMDInterpreter
+						withActionContextWith: specializedAction
+						subject: subjectAnimat
+						definition: subjectAgent
+						object: objectAnimat
+						definition: objectAgent
+						taskHash: taskHash
+						do: [ specializedAction evalIn: aRMDInterpreter ] ] ]
 ]
 
 { #category : '*ReMobidyc-Interpreter' }
@@ -181,8 +170,8 @@ RMDTaskDefinitionNode >> validate: anInteger withAllObjectsIn: aRMDInterpreter d
 		               ifAbsent: [
 		               ^ RMDUndefinedAnimatError signal: objectIdentifier ].
 	interactionSpace := RMDInteractionSpace
-		                    width: aRMDInterpreter simulationModel north
-		                    height: aRMDInterpreter simulationModel east
+		                    width: aRMDInterpreter spaceModel north
+		                    height: aRMDInterpreter spaceModel east
 		                    range: range numeric.
 	aRMDInterpreter individualsOf: objectAgent do: [ :objectAnimat |
 		aRMDInterpreter
@@ -237,8 +226,8 @@ RMDTaskDefinitionNode >> validate: anInteger withNearestObjectIn: aRMDInterprete
 		               ifAbsent: [
 		               ^ RMDUndefinedAnimatError signal: objectIdentifier ].
 	interactionSpace := RMDInteractionSpace
-		                    width: aRMDInterpreter simulationModel north
-		                    height: aRMDInterpreter simulationModel east
+		                    width: aRMDInterpreter spaceModel north
+		                    height: aRMDInterpreter spaceModel east
 		                    range: range numeric.
 	aRMDInterpreter individualsOf: objectAgent do: [ :objectAnimat |
 		aRMDInterpreter

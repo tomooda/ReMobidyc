@@ -486,7 +486,7 @@ RMDInterpreter >> objects: aString [
 { #category : 'directives' }
 RMDInterpreter >> patchArea [
 
-	^ spaceModel patchSize
+	^ spaceModel patchArea
 ]
 
 { #category : 'space access' }
@@ -592,26 +592,6 @@ RMDInterpreter >> readUtility: aString ifAbsent: errorBlock [
 RMDInterpreter >> reloadMemory [
 
 	memory reload
-]
-
-{ #category : 'private' }
-RMDInterpreter >> removeOutOfBoundsAnimats [
-
-	simulationModel animatDefinitionsDo: [ :animatDef | 
-		| xOffset yOffset |
-		xOffset := animatDef attributeOffsetAt: 'x' ifAbsent: [ 
-			           ^ RMDUndefinedAttributeError signal:
-				             (RMDAttributeVariableNode identifier: 'x' agent: nil) ].
-		yOffset := animatDef attributeOffsetAt: 'y' ifAbsent: [ 
-			           ^ RMDUndefinedAttributeError signal:
-				             (RMDAttributeVariableNode identifier: 'y' agent: nil) ].
-		memory animatsOf: animatDef identifier do: [ :individual | 
-			| x y |
-			x := memory at: individual + xOffset ifAbsent: [ nil ].
-			y := memory at: individual + yOffset ifAbsent: [ nil ].
-			((x between: simulationModel west and: simulationModel east) and: [ 
-				 y between: simulationModel south and: simulationModel north ]) 
-				ifFalse: [ self terminate: individual animat: animatDef ] ] ]
 ]
 
 { #category : 'accessing - repository' }

@@ -60,21 +60,16 @@ RMDIndividualsInRadiusDirectiveNode >> numberOfIndividualsIn: aNumber with: aRMD
 
 	| interactionSpace count |
 	interactionSpace := RMDInteractionSpace
-		                    width: aRMDInterpreter simulationModel north
-		                    height: aRMDInterpreter simulationModel east
+		                    width: aRMDInterpreter spaceModel north
+		                    height: aRMDInterpreter spaceModel east
 		                    range: aNumber.
-	aRMDInterpreter simulationModel
-		stagesOf: self animatName
-		do: [ :stage |
+	aRMDInterpreter simulationModel stagesOf: self animatName do: [ :stage |
 			aRMDInterpreter individualsOf: stage do: [ :individual |
-				aRMDInterpreter
-					withObserverSubContextWithSubject: individual
-					definition: stage
-					do: [
-						| x y |
-						x := aRMDInterpreter my: 'x'.
-						y := aRMDInterpreter my: 'y'.
-						interactionSpace add: individual x: x y: y ] ] ].
+					aRMDInterpreter withObserverSubContextWithSubject: individual definition: stage do: [
+							| x y |
+							x := aRMDInterpreter my: 'x'.
+							y := aRMDInterpreter my: 'y'.
+							interactionSpace add: individual x: x y: y ] ] ].
 	count := 0.
 	interactionSpace
 		animatsAroundX: (aRMDInterpreter my: 'x')
