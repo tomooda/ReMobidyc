@@ -9,7 +9,8 @@ RMDPatchInitializerNode >> evalIn: aRMDInterpreter [
 	aRMDInterpreter patchesDo: [ :patch |
 			aRMDInterpreter withInitializerContextWithSubject: patch definition: patchDefinition do: [
 					patchDefinition evalIn: aRMDInterpreter.
-					super evalIn: aRMDInterpreter ] ]
+					super evalIn: aRMDInterpreter ] ].
+	spatialInitializers do: [ :spatialInitializer | spatialInitializer evalIn: aRMDInterpreter ]
 ]
 
 { #category : '*ReMobidyc-Interpreter' }

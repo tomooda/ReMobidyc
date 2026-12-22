@@ -5,7 +5,8 @@ Class {
 		'xDivisions',
 		'yDivisions',
 		'size',
-		'length'
+		'length',
+		'spatialInitializers'
 	],
 	#category : 'ReMobidyc-Language-AST',
 	#package : 'ReMobidyc-Language',
@@ -89,6 +90,13 @@ RMDPatchInitializerNode >> childrenTransform: aBlock [
 RMDPatchInitializerNode >> hash [
 	^ (((super hash bitXor: xDivisions hash) bitXor: yDivisions hash)
 		bitXor: size hash) bitXor: length hash
+]
+
+{ #category : 'initialization' }
+RMDPatchInitializerNode >> initialize [
+
+	super initialize.
+	spatialInitializers := Array new
 ]
 
 { #category : 'testing' }

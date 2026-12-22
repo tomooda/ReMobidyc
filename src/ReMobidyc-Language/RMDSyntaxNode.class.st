@@ -662,6 +662,12 @@ RMDSyntaxNode >> isSimulationTimeDefinitionNode [
 ]
 
 { #category : 'testing' }
+RMDSyntaxNode >> isSpatialAttributeInitializerNode [
+
+	^ false
+]
+
+{ #category : 'testing' }
 RMDSyntaxNode >> isStageDirectiveNode [
 	^ false
 ]
