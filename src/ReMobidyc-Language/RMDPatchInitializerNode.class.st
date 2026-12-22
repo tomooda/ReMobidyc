@@ -72,6 +72,13 @@ RMDPatchInitializerNode >> agentName [
 	^ 'Patch'
 ]
 
+{ #category : 'accessing' }
+RMDPatchInitializerNode >> attributeInitializers: anArrayOfRMDAttributeInitializerNode [
+
+	attributeInitializers := anArrayOfRMDAttributeInitializerNode select: #isPatchInitializerNode.
+	spatialInitializers := anArrayOfRMDAttributeInitializerNode select: #isSpatialAttributeInitializerNode
+]
+
 { #category : 'enumerating' }
 RMDPatchInitializerNode >> childrenDo: aBlock [
 

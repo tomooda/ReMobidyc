@@ -36,8 +36,8 @@ RMDAgentInitializerNode >> attributeInitializers [
 ]
 
 { #category : 'accessing' }
-RMDAgentInitializerNode >> attributeInitializers: anArayOfRMDAttributeInitializerNode [
-	attributeInitializers := anArayOfRMDAttributeInitializerNode
+RMDAgentInitializerNode >> attributeInitializers: anArrayOfRMDAttributeInitializerNode [
+	attributeInitializers := anArrayOfRMDAttributeInitializerNode
 ]
 
 { #category : 'enumerating' }
