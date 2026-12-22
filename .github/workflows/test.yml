@@ -23,6 +23,10 @@ jobs:
     name: ${{ matrix.smalltalk }} on ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v2
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install unzip -y
       - uses: hpi-swa/setup-smalltalkCI@v1
         id: smalltalkci
         with:
