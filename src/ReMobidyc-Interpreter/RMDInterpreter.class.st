@@ -7,8 +7,7 @@ Class {
 		'runSemaphore',
 		'runState',
 		'guard',
-		'usesFire',
-		'spaceModel'
+		'usesFire'
 	],
 	#category : 'ReMobidyc-Interpreter-Core',
 	#package : 'ReMobidyc-Interpreter',
@@ -151,12 +150,6 @@ RMDInterpreter >> directionOfPatch: anInteger [
 { #category : 'timing' }
 RMDInterpreter >> duration [
 	^ simulationModel duration
-]
-
-{ #category : 'space access' }
-RMDInterpreter >> ensureSpaceModel [
-
-	^ spaceModel ifNil: [ spaceModel := simulationModel spaceModel ]
 ]
 
 { #category : 'exporting' }
@@ -685,12 +678,6 @@ RMDInterpreter >> shortName [
 	^ self runId printString, ':', self metaparametersString
 ]
 
-{ #category : 'accessing' }
-RMDInterpreter >> spaceModel [
-
-	^ spaceModel
-]
-
 { #category : 'accessing - libraries' }
 RMDInterpreter >> standardLibrary [
 	^ self class standardLibrary 
@@ -769,12 +756,6 @@ RMDInterpreter >> time: aNumber [
 RMDInterpreter >> typecheck [
 
 	self critical: [ simulationModel typecheck ]
-]
-
-{ #category : 'space access' }
-RMDInterpreter >> updateSpaceModel [
-
-	spaceModel := simulationModel spaceModel
 ]
 
 { #category : 'accessing' }

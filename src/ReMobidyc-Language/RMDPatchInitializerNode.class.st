@@ -5,8 +5,7 @@ Class {
 		'xDivisions',
 		'yDivisions',
 		'size',
-		'length',
-		'spatialInitializers'
+		'length'
 	],
 	#category : 'ReMobidyc-Language-AST',
 	#package : 'ReMobidyc-Language',
@@ -72,13 +71,6 @@ RMDPatchInitializerNode >> agentName [
 	^ 'Patch'
 ]
 
-{ #category : 'accessing' }
-RMDPatchInitializerNode >> attributeInitializers: anArrayOfRMDAttributeInitializerNode [
-
-	attributeInitializers := anArrayOfRMDAttributeInitializerNode select: #isAttributeInitializerNode.
-	spatialInitializers := anArrayOfRMDAttributeInitializerNode select: #isSpatialAttributeInitializerNode
-]
-
 { #category : 'enumerating' }
 RMDPatchInitializerNode >> childrenDo: aBlock [
 
@@ -97,13 +89,6 @@ RMDPatchInitializerNode >> childrenTransform: aBlock [
 RMDPatchInitializerNode >> hash [
 	^ (((super hash bitXor: xDivisions hash) bitXor: yDivisions hash)
 		bitXor: size hash) bitXor: length hash
-]
-
-{ #category : 'initialization' }
-RMDPatchInitializerNode >> initialize [
-
-	super initialize.
-	spatialInitializers := Array new
 ]
 
 { #category : 'testing' }

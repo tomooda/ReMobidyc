@@ -1,29 +1,74 @@
 Class {
 	#name : 'RMD3dAttributeInitializerNode',
 	#superclass : 'RMDSpatialAttributeInitializerNode',
+	#instVars : [
+		'zDivisions'
+	],
 	#category : 'ReMobidyc-Language-AST',
 	#package : 'ReMobidyc-Language',
 	#tag : 'AST'
 }
 
-{ #category : 'accessing' }
-RMD3dAttributeInitializerNode >> addressIn: aRMDInterpreter x: anInteger y: anotherInteger z: yetAnotherInteger [
+{ #category : 'printing' }
+RMD3dAttributeInitializerNode >> printOn: aStream [
 
-	^ aRMDInterpreter patch
-	  + (aRMDInterpreter spaceModel patchOffsetFromXIndex: anInteger yIndex: anotherInteger zIndex: yetAnotherInteger)
+	aStream
+		nextPutAll: identifier;
+		nextPutAll: ' << ['.
+	xDivisions printOn: aStream.
+	aStream nextPutAll: ','.
+	yDivisions printOn: aStream.
+	aStream nextPutAll: ','.
+	zDivisions printOn: aStream.
+	aStream nextPutAll: '] '.
+	values do: [ :value | value printOn: aStream ] separatedBy: [ aStream nextPutAll: ', ' ].
+	aStream nextPutAll: ' ['.
+	unit printOn: aStream.
+	aStream nextPutAll: ']'
 ]
 
-{ #category : 'reading' }
-RMD3dAttributeInitializerNode >> readCSVFile: aFileReference [
+{ #category : 'printing' }
+RMD3dAttributeInitializerNode >> printOn: aStream ifIncludedIn: aCollectionOfRMDSyntaxNode addSectionTo: aCollection [
 
-	^ Array streamContents: [ :arraysStream |
-			  aFileReference readStreamDo: [ :readStream |
-					  [ readStream atEnd ] whileFalse: [
-							  (Array streamContents: [ :writeStream |
-									   | line |
-									   [
-										   line := readStream nextLine.
-										   line notNil and: [ line notEmpty ] ] whileTrue: [
-										   writeStream nextPut: ((line substrings: ',') collect: [ :numString | numString trim asNumber ]) ] ]) ifNotEmpty: [
-								  :array | arraysStream nextPut: array ] ] ] ]
+	| start |
+	start := aStream position + 1.
+	aStream
+		nextPutAll: identifier;
+		nextPutAll: ' << ['.
+	xDivisions printOn: aStream.
+	aStream nextPutAll: ','.
+	yDivisions printOn: aStream.
+	aStream nextPutAll: ','.
+	zDivisions printOn: aStream.
+	aStream nextPutAll: '] '.
+	values do: [ :value | value printOn: aStream ] separatedBy: [ aStream nextPutAll: ', ' ].
+	aStream nextPutAll: ' ['.
+	unit printOn: aStream.
+	aStream nextPutAll: ']'.
+	(aCollectionOfRMDSyntaxNode includes: self) ifTrue: [ aCollection add: (start to: aStream position) ]
+]
+
+{ #category : 'accessing' }
+RMD3dAttributeInitializerNode >> valueIn: aRMDInterpreter [
+
+	| patch patchOffset spaceModel xIndex yIndex zIndex |
+	patch := aRMDInterpreter context subject.
+	patchOffset := patch - aRMDInterpreter memory patch.
+	spaceModel := aRMDInterpreter spaceModel.
+	xIndex := spaceModel xIndexFromPatchOffset: patchOffset.
+	yIndex := spaceModel yIndexFromPatchOffset: patchOffset.
+	zIndex := spaceModel zIndexFromPatchOffset: patchOffset.
+	^ values at: zIndex - 1 * xDivisions * yDivisions + (yIndex - 1 * xDivisions) + xIndex
+]
+
+{ #category : 'accessing' }
+RMD3dAttributeInitializerNode >> zDivisions [
+
+	^ zDivisions
+]
+
+{ #category : 'accessing' }
+RMD3dAttributeInitializerNode >> zDivisions: anInteger [
+
+	zDivisions := anInteger
 ]

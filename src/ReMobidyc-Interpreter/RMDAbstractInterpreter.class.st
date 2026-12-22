@@ -4,7 +4,8 @@ Class {
 	#instVars : [
 		'simulationModel',
 		'context',
-		'contextSemaphore'
+		'contextSemaphore',
+		'spaceModel'
 	],
 	#category : 'ReMobidyc-Interpreter-Core',
 	#package : 'ReMobidyc-Interpreter',
@@ -49,6 +50,12 @@ RMDAbstractInterpreter >> deltaTimeUnit [
 RMDAbstractInterpreter >> durationUnit [
 
 	^ simulationModel durationUnit
+]
+
+{ #category : 'space access' }
+RMDAbstractInterpreter >> ensureSpaceModel [
+
+	^ spaceModel ifNil: [ spaceModel := simulationModel spaceModel ]
 ]
 
 { #category : 'initialization' }
@@ -118,6 +125,18 @@ RMDAbstractInterpreter >> simulationModel [
 { #category : 'accessing - definitions' }
 RMDAbstractInterpreter >> simulationModel: aRMDSimulationModel [
 	simulationModel := aRMDSimulationModel
+]
+
+{ #category : 'accessing' }
+RMDAbstractInterpreter >> spaceModel [
+
+	^ spaceModel
+]
+
+{ #category : 'space access' }
+RMDAbstractInterpreter >> updateSpaceModel [
+
+	spaceModel := simulationModel spaceModel
 ]
 
 { #category : 'context controls' }

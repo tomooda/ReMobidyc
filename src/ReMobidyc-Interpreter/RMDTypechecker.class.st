@@ -143,6 +143,7 @@ RMDTypechecker >> typecheckAgentDefinitions [
 { #category : 'type checking' }
 RMDTypechecker >> typecheckAll [
 
+	self ensureSpaceModel.
 	self
 		typecheckAgentDefinitions;
 		typecheckInitializers;

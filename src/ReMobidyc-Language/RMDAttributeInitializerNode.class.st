@@ -1,8 +1,7 @@
 Class {
 	#name : 'RMDAttributeInitializerNode',
-	#superclass : 'RMDSyntaxNode',
+	#superclass : 'RMDAbstractAttributeInitializerNode',
 	#instVars : [
-		'identifier',
 		'expression'
 	],
 	#category : 'ReMobidyc-Language-AST',
@@ -20,9 +19,8 @@ RMDAttributeInitializerNode class >> identifier: aString expression: aRMDExpress
 
 { #category : 'comparing' }
 RMDAttributeInitializerNode >> = anObject [
-	^ self class = anObject class
-		and: [ identifier = anObject identifier
-				and: [ expression = anObject expression ] ]
+
+	^ super = anObject and: [ expression = anObject expression ]
 ]
 
 { #category : 'enumerating' }
@@ -49,17 +47,8 @@ RMDAttributeInitializerNode >> expression: aRMDExpressionNode [
 
 { #category : 'comparing' }
 RMDAttributeInitializerNode >> hash [
-	^ identifier hash bitXor: expression hash
-]
 
-{ #category : 'accessing' }
-RMDAttributeInitializerNode >> identifier [
-	^ identifier
-]
-
-{ #category : 'accessing' }
-RMDAttributeInitializerNode >> identifier: aString [
-	identifier := aString
+	^ super hash bitXor: expression hash
 ]
 
 { #category : 'printing' }
@@ -121,4 +110,13 @@ RMDAttributeInitializerNode >> replaceChildren: aDictionary [
 		ifPresent: [ :node | identifier := node copy ].
 	expression ifNotNil: [ 
 		expression := expression copyReplace: aDictionary ]
+]
+
+{ #category : 'accessing' }
+RMDAttributeInitializerNode >> valueIn: aRMDInterpreter [
+
+	^ expression ifNotNil: [
+			  [ expression evalIn: aRMDInterpreter ]
+				  on: RMDSemanticError
+				  do: [ :ex | ex signalWithScope: self ] ]
 ]
