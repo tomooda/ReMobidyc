@@ -515,6 +515,12 @@ RMDInterpreter >> patchOfIndividual: anInteger definition: aRMDAnimatDefinitionN
 		  ifAbsentPut: [ (spaceModel patchOffsetAtIndividual: anInteger definition: aRMDAnimatDefinitionNode memory: memory) + memory patch ]
 ]
 
+{ #category : 'directives' }
+RMDInterpreter >> patchSize [
+
+	^ spaceModel patchSize
+]
+
 { #category : 'space access' }
 RMDInterpreter >> patchesDo: aBlock [
 

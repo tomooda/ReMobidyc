@@ -75,7 +75,7 @@ RMDPatchInitializerNode >> agentName [
 { #category : 'accessing' }
 RMDPatchInitializerNode >> attributeInitializers: anArrayOfRMDAttributeInitializerNode [
 
-	attributeInitializers := anArrayOfRMDAttributeInitializerNode select: #isPatchInitializerNode.
+	attributeInitializers := anArrayOfRMDAttributeInitializerNode select: #isAttributeInitializerNode.
 	spatialInitializers := anArrayOfRMDAttributeInitializerNode select: #isSpatialAttributeInitializerNode
 ]
 
