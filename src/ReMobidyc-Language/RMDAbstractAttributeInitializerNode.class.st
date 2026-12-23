@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'identifier'
 	],
-	#category : 'ReMobidyc-Language',
-	#package : 'ReMobidyc-Language'
+	#category : 'ReMobidyc-Language-AST',
+	#package : 'ReMobidyc-Language',
+	#tag : 'AST'
 }
 
 { #category : 'testing' }
@@ -34,6 +35,10 @@ RMDAbstractAttributeInitializerNode >> identifier [
 { #category : 'accessing' }
 RMDAbstractAttributeInitializerNode >> identifier: aString [
 	identifier := aString
+]
+
+{ #category : 'accessing' }
+RMDAbstractAttributeInitializerNode >> patchInitializer: aRMDPatchInitializer [
 ]
 
 { #category : 'accessing' }

@@ -41,11 +41,6 @@ RMDAttributeInitializerPresenter >> expressionField [
 	^ expressionField
 ]
 
-{ #category : 'api' }
-RMDAttributeInitializerPresenter >> identifierEnabled [
-	^ identifierField enabled
-]
-
 { #category : 'accessing' }
 RMDAttributeInitializerPresenter >> identifierField [
 	^ identifierField

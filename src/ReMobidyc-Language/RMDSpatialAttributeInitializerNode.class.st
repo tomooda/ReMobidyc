@@ -2,6 +2,7 @@ Class {
 	#name : 'RMDSpatialAttributeInitializerNode',
 	#superclass : 'RMDAbstractAttributeInitializerNode',
 	#instVars : [
+		'patchInitializer',
 		'values',
 		'unit',
 		'xDivisions',
@@ -48,6 +49,18 @@ RMDSpatialAttributeInitializerNode >> hash [
 RMDSpatialAttributeInitializerNode >> isSpatialAttributeInitializerNode [
 
 	^ true
+]
+
+{ #category : 'accessing' }
+RMDSpatialAttributeInitializerNode >> patchInitializer [
+
+	^ patchInitializer
+]
+
+{ #category : 'accessing' }
+RMDSpatialAttributeInitializerNode >> patchInitializer: aRMDPatchInitializerNode [
+
+	patchInitializer := aRMDPatchInitializerNode
 ]
 
 { #category : 'copying' }

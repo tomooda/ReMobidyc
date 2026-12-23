@@ -37,6 +37,8 @@ RMDAgentInitializerNode >> attributeInitializers [
 
 { #category : 'accessing' }
 RMDAgentInitializerNode >> attributeInitializers: anArrayOfRMDAttributeInitializerNode [
+
+	anArrayOfRMDAttributeInitializerNode do: [ :attributeInitializer | attributeInitializer patchInitializer: self ].
 	attributeInitializers := anArrayOfRMDAttributeInitializerNode
 ]
 
