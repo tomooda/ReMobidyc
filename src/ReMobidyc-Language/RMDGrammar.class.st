@@ -1102,6 +1102,17 @@ RMDGrammar >> externalVariableNodeClass [
 	^ RMDUtilityVariableNode
 ]
 
+{ #category : 'parsers-atoms' }
+RMDGrammar >> float [
+
+	^ [ :context |
+		  | position |
+		  position := context position.
+		  NumberParser parse: context onError: [
+				  context position: position.
+				  PP2Failure message: 'floating point number expected.' ] ] asPParser
+]
+
 { #category : 'class access' }
 RMDGrammar >> fractionNodeClass [
 	^ RMDFractionNode
@@ -1569,20 +1580,16 @@ RMDGrammar >> patchDefinitionNodeClass [
 { #category : 'parsers-definitions' }
 RMDGrammar >> patchInitializer [
 
-	^ #digit asPParser plus flatten trimBlanks , 'x' asPParser
-	  , #digit asPParser plus flatten trimBlanks
-	  , 'of' asPParser trimBlanks , _literal
-	  , 'Patch' asPParser trimBlanks
-	  , ('with' asPParser , #newline asPParser trimBlanks
-		   , (self attributeInitializer onlySeparatedBy:
-				    #newline asPParser trimBlanks) ==> #last) optional
-	  , self whereClause optional ==> [ :array | 
-	  self patchInitializerNodeClass
-		  xDivisions: array first asInteger
-		  yDivisions: array third asInteger
-		  length: array fifth
-		  patchAttributeInitializers: (array seventh ifNil: [ Array new ])
-		  utilityDefinitions: (array eighth ifNil: [ Array new ]) ]
+	^ #digit asPParser plus flatten trimBlanks , 'x' asPParser , #digit asPParser plus flatten trimBlanks , 'of' asPParser trimBlanks
+	  , _literal , 'Patch' asPParser trimBlanks , ('with' asPParser , #newline asPParser trimBlanks
+	   , (self attributeInitializer / self spatialAttributeInitializer2d / self spatialAttributeInitializer3d onlySeparatedBy:
+			    #newline asPParser trimBlanks) ==> #last) optional , self whereClause optional ==> [ :array |
+		  self patchInitializerNodeClass
+			  xDivisions: array first asInteger
+			  yDivisions: array third asInteger
+			  length: array fifth
+			  patchAttributeInitializers: (array seventh ifNil: [ Array new ])
+			  utilityDefinitions: (array eighth ifNil: [ Array new ]) ]
 ]
 
 { #category : 'class access' }
@@ -1688,6 +1695,35 @@ RMDGrammar >> simulationTimeDefinition [
 { #category : 'class access' }
 RMDGrammar >> simulationTimeDefinitionNodeClass [
 	^ RMDSimulationTimeDefinitionNode
+]
+
+{ #category : 'parsers-definitions' }
+RMDGrammar >> spatialAttributeInitializer2d [
+
+	^ _identifier , '<<' asPParser trimBlanks , $[ asPParser trimBlanks ==> #first , (self nat , $, asPParser trimBlanks ==> #first)
+	  , (self nat , $] asPParser trimBlanks ==> #first) , (self float separatedBy: $, asPParser trimBlanks) withoutSeparators
+	  , self type ==> [ :array |
+		  RMD2dAttributeInitializerNode
+			  identifier: array first
+			  xDivisions: array second
+			  yDivisions: array third
+			  values: array fourth
+			  unit: array fifth ]
+]
+
+{ #category : 'parsers-definitions' }
+RMDGrammar >> spatialAttributeInitializer3d [
+
+	^ _identifier , '<<' asPParser trimBlanks , $[ asPParser trimBlanks ==> #first , (self nat , $, asPParser trimBlanks ==> #first)
+	  , (self nat , $, asPParser trimBlanks ==> #first) , (self nat , $] asPParser trimBlanks ==> #first)
+	  , (self float separatedBy: $, asPParser trimBlanks) withoutSeparators , self type ==> [ :array |
+		  RMD3dAttributeInitializerNode
+			  identifier: array first
+			  xDivisions: array second
+			  yDivisions: array third
+			  zDivisions: array fourth
+			  values: array fifth
+			  unit: array sixth ]
 ]
 
 { #category : 'parsers-directives' }

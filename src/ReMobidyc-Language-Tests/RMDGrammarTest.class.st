@@ -1509,6 +1509,35 @@ RMDGrammarTest >> testSimulationTimeDefinition [
 ]
 
 { #category : 'tests' }
+RMDGrammarTest >> testSpatialAttributeInitializer2d [
+
+	| node |
+	node := grammar spatialAttributeInitializer2d parse:
+		        'green << [3, 4] 1.1, 2.1, 3.1, 1.2, 2.2, 3.2, 1.3, 2.3, 3.3, 1.4, 2.4, 3.4, 4.4 [kcal]'.
+	self assert: node class equals: RMD2dAttributeInitializerNode.
+	self assert: node identifier equals: 'green'.
+	self assert: node xDivisions equals: 3.
+	self assert: node yDivisions equals: 4.
+	self assert: node values equals: #( 1.1 2.1 3.1 1.2 2.2 3.2 1.3 2.3 3.3 1.4 2.4 3.4 4.4 ).
+	self assert: node unit equals: RMDUnit kcal
+]
+
+{ #category : 'tests' }
+RMDGrammarTest >> testSpatialAttributeInitializer3d [
+
+	| node |
+	node := grammar spatialAttributeInitializer3d parse:
+		        'green << [1, 2, 3] 1.11, 1.21, 1.12, 1.22, 1.13, 1.23 [kcal]'.
+	self assert: node class equals: RMD3dAttributeInitializerNode.
+	self assert: node identifier equals: 'green'.
+	self assert: node xDivisions equals: 1.
+	self assert: node yDivisions equals: 2.
+	self assert: node zDivisions equals: 3.
+	self assert: node values equals: #( 1.11 1.21 1.12 1.22 1.13 1.23).
+	self assert: node unit equals: RMDUnit kcal
+]
+
+{ #category : 'tests' }
 RMDGrammarTest >> testTaskDefinition [
 
 	| node |

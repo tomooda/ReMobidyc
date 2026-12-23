@@ -9,6 +9,19 @@ Class {
 	#tag : 'AST'
 }
 
+{ #category : 'instance creation' }
+RMD3dAttributeInitializerNode class >> identifier: aString xDivisions: anInteger yDivisions: anotherInteger zDivisions: yetAnotherInteger values: anArrayOfFloat unit: aRMDUnit [
+
+	^ self new
+		  identifier: aString;
+		  xDivisions: anInteger;
+		  yDivisions: anotherInteger;
+		  zDivisions: yetAnotherInteger;
+		  values: anArrayOfFloat;
+		  unit: aRMDUnit;
+		  yourself
+]
+
 { #category : 'printing' }
 RMD3dAttributeInitializerNode >> printOn: aStream [
 
