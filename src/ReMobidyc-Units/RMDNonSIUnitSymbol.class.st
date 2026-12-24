@@ -1,19 +1,20 @@
 Class {
-	#name : #RMDNonSIUnitSymbol,
-	#superclass : #RMDUnitSymbol,
+	#name : 'RMDNonSIUnitSymbol',
+	#superclass : 'RMDUnitSymbol',
 	#instVars : [
 		'siUnit'
 	],
-	#category : #'ReMobidyc-Units'
+	#category : 'ReMobidyc-Units',
+	#package : 'ReMobidyc-Units'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDNonSIUnitSymbol class >> isAbstract [
 
 	^ self = RMDNonSIUnitSymbol
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 RMDNonSIUnitSymbol class >> newSymbol: aString siUnit: anRMDUnit [
 	^ self new
 		setSymbol: aString;
@@ -21,12 +22,12 @@ RMDNonSIUnitSymbol class >> newSymbol: aString siUnit: anRMDUnit [
 		yourself
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 RMDNonSIUnitSymbol >> setSIUnit: aRMDUnit [
 	siUnit := aRMDUnit
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 RMDNonSIUnitSymbol >> siUnit [
 	^ siUnit ifNil: [ self ]
 ]

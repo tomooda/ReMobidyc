@@ -1,40 +1,41 @@
 Class {
-	#name : #RMDProportionalUnitSymbol,
-	#superclass : #RMDNonSIUnitSymbol,
+	#name : 'RMDProportionalUnitSymbol',
+	#superclass : 'RMDNonSIUnitSymbol',
 	#instVars : [
 		'scale'
 	],
-	#category : #'ReMobidyc-Units'
+	#category : 'ReMobidyc-Units',
+	#package : 'ReMobidyc-Units'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 RMDProportionalUnitSymbol class >> newSymbol: aString scale: aFloat siUnit: aRMDUnit [
 	^ (self newSymbol: aString siUnit: aRMDUnit)
 		setScale: aFloat;
 		yourself
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDProportionalUnitSymbol >> fromSI: aNumber [
 	^ aNumber / scale
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDProportionalUnitSymbol >> isProportional [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 RMDProportionalUnitSymbol >> scale [
 	^ scale
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 RMDProportionalUnitSymbol >> setScale: aFloat [
 	scale := aFloat asFloat
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDProportionalUnitSymbol >> toSI: aNumber [
 	^ aNumber * scale
 ]

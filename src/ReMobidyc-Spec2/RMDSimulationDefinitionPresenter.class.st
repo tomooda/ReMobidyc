@@ -47,7 +47,6 @@ RMDSimulationDefinitionPresenter >> initializePresenters [
 		                        label: '';
 		                        icon: self addIcon;
 		                        action: [ self addAnimatInitializer ];
-		                        color: Color white;
 		                        yourself.
 	self whenBuiltDo: [ self nodeChanged ]
 ]
@@ -68,8 +67,7 @@ RMDSimulationDefinitionPresenter >> newLayout [
 		             spacing: 15;
 		             yourself.
 	newLayout
-		add: node timeDefinition asPresenter
-		height: self class buttonHeight;
+		add: node timeDefinition asPresenter height: self class buttonHeight;
 		add: (node worldInitializer asPresenter
 				 simulationModel: simulationModel;
 				 yourself)
@@ -79,12 +77,12 @@ RMDSimulationDefinitionPresenter >> newLayout [
 				 yourself)
 		expand: false.
 	node animatInitializers do: [ :initializer |
-		newLayout
-			add: (initializer asPresenter
-					 simulationModel: simulationModel;
-					 removeButtonAction: [ self removeAnimatInitializer: initializer ];
-					 yourself)
-			expand: false ].
+			newLayout
+				add: (initializer asPresenter
+						 simulationModel: simulationModel;
+						 removeButtonAction: [ self removeAnimatInitializer: initializer ];
+						 yourself)
+				expand: false ].
 	newLayout add: addInitializerButton expand: false.
 	^ newLayout
 ]

@@ -1,12 +1,12 @@
 Class {
-	#name : 'RMDPatchInitializerNodeTest',
+	#name : 'RMD2dPatchInitializerNodeTest',
 	#superclass : 'RMDSyntaxNodeTest',
 	#category : 'ReMobidyc-Language-Tests',
 	#package : 'ReMobidyc-Language-Tests'
 }
 
 { #category : 'tests' }
-RMDPatchInitializerNodeTest >> testCopyReplace [
+RMD2dPatchInitializerNodeTest >> testCopyReplace [
 	| node replacement |
 	node := parser patchInitializer end
 		parse:
@@ -27,7 +27,7 @@ RMDPatchInitializerNodeTest >> testCopyReplace [
 ]
 
 { #category : 'tests' }
-RMDPatchInitializerNodeTest >> testPrintOn [
+RMD2dPatchInitializerNodeTest >> testPrintOn [
 
 	| node copy |
 	node := parser patchInitializer end parse: '10 x 20 of 3[m] Patch with

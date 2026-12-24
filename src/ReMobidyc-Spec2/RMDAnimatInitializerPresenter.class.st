@@ -61,25 +61,21 @@ RMDAnimatInitializerPresenter >> initializePresenters [
 	super initializePresenters.
 	populationField := self newNumberInput
 		                   beInteger;
-		                   whenLastValidNumberChangedDo: [ :int | 
-			                   | nat |
-			                   nat := int max: 1.
-			                   node ifNotNil: [ node population: nat ].
-			                   populationField text: nat printString ];
+		                   whenLastValidNumberChangedDo: [ :int |
+				                   | nat |
+				                   nat := int max: 1.
+				                   node ifNotNil: [ node population: nat ].
+				                   populationField text: nat printString ];
 		                   yourself.
 	animatField := self newAnimatInput
-		               whenLastValidTextChangedDo: [ :text | 
-			               node animat: text asString ];
+		               whenLastValidTextChangedDo: [ :text | node animat: text asString ];
 		               yourself.
 	removeButton := self newButton
 		                label: '';
 		                icon: self removeIcon;
-		                color: Color white;
-		                borderWidth: 0;
 		                action: [ removeButtonAction cull: node ];
 		                yourself.
-	removeButtonAction := [ :n |  ].
-	self color: Color white
+	removeButtonAction := [ :n |  ]
 ]
 
 { #category : 'layouting' }
@@ -87,8 +83,12 @@ RMDAnimatInitializerPresenter >> newLayout [
 
 	| newLayout |
 	newLayout := SpBoxLayout newVertical
-		             borderWidth: 0;
-		             spacing: 0;
+		             borderWidth: 1;
+		             spacing: 5;
+		             add: ((Form extent: 1 @ 4 depth: 32)
+				              fillFromYColorBlock: [ :x | Color transparent ];
+				              yourself) asPresenter
+		             expand: false;
 		             add: (SpBoxLayout newHorizontal
 				              vAlignCenter;
 				              add: populationField width: 100;
@@ -96,7 +96,7 @@ RMDAnimatInitializerPresenter >> newLayout [
 				              add: animatField width: 200;
 				              add: ' with' asPresenter expand: false;
 				              yourself)
-		             height: self class inputTextHeight;
+		             expand: false;
 		             yourself.
 	self attributesAndUtilitiesToNewLayout: newLayout.
 	newLayout add: removeButton expand: false.

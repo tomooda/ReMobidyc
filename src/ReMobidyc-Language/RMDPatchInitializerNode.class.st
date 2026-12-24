@@ -4,6 +4,7 @@ Class {
 	#instVars : [
 		'xDivisions',
 		'yDivisions',
+		'connectivity',
 		'size',
 		'length'
 	],
@@ -11,51 +12,6 @@ Class {
 	#package : 'ReMobidyc-Language',
 	#tag : 'AST'
 }
-
-{ #category : 'instance creation' }
-RMDPatchInitializerNode class >> empty [
-	^ self
-		xDivisions: 1
-		yDivisions: 1
-		length: '1 [m]' asRMDExpression
-		patchAttributeInitializers: Array new
-		utilityDefinitions: Array new
-]
-
-{ #category : 'typical instances' }
-RMDPatchInitializerNode class >> grassInitializer: xDivisions by: yDivisions of: lengthString grass: minString to: maxString [
-	<script:
-		'(RMDPatchInitializerNode grassInitializer: 10 by: 10 of: ''1[km]'' grass: ''5000[kcal]'' to: ''10000[kcal]'') inspect'>
-	^ RMDGrammar current patchInitializer end
-		parse:
-			(String
-				streamContents: [ :stream | 
-					xDivisions printOn: stream.
-					stream nextPutAll: 'x'.
-					yDivisions printOn: stream.
-					stream
-						nextPutAll: ' of ';
-						nextPutAll: lengthString;
-						nextPutAll: ' Patch with';
-						cr;
-						nextPutAll: '    grass = uniform ';
-						nextPutAll: minString;
-						nextPutAll: ' to ';
-						nextPutAll: maxString ])
-]
-
-{ #category : 'instance creation' }
-RMDPatchInitializerNode class >> xDivisions: aRMDExpression1 yDivisions: aRMDExpression2 length: aRMDExpression3 patchAttributeInitializers: anArrayOfRMDSimulationPatchAttributeDefinitions utilityDefinitions: aRMDUtilityDefinitionNode [
-
-	^ self new
-		  xDivisions: aRMDExpression1;
-		  yDivisions: aRMDExpression2;
-		  size: aRMDExpression3;
-		  attributeInitializers:
-			  anArrayOfRMDSimulationPatchAttributeDefinitions;
-		  utilityDefinitions: aRMDUtilityDefinitionNode;
-		  yourself
-]
 
 { #category : 'comparing' }
 RMDPatchInitializerNode >> = anObject [
@@ -85,10 +41,35 @@ RMDPatchInitializerNode >> childrenTransform: aBlock [
 	super childrenTransform: aBlock
 ]
 
+{ #category : 'accessing' }
+RMDPatchInitializerNode >> connectivity [
+
+	^ connectivity
+]
+
+{ #category : 'accessing' }
+RMDPatchInitializerNode >> connectivity: anInteger [
+
+	connectivity := anInteger
+]
+
+{ #category : 'defaults' }
+RMDPatchInitializerNode >> defaultConnectivity [
+
+	^ self subclassResponsibility
+]
+
 { #category : 'comparing' }
 RMDPatchInitializerNode >> hash [
 	^ (((super hash bitXor: xDivisions hash) bitXor: yDivisions hash)
 		bitXor: size hash) bitXor: length hash
+]
+
+{ #category : 'initialization' }
+RMDPatchInitializerNode >> initialize [
+
+	super initialize.
+	connectivity := self defaultConnectivity
 ]
 
 { #category : 'testing' }
@@ -122,80 +103,13 @@ RMDPatchInitializerNode >> postCopy [
 { #category : 'printing' }
 RMDPatchInitializerNode >> printOn: aStream [
 
-	xDivisions printOn: aStream.
-	aStream nextPutAll: ' x '.
-	yDivisions printOn: aStream.
-	aStream nextPutAll: ' of '.
-	size printOn: aStream.
-	aStream nextPutAll: ' Patch'.
-	attributeInitializers ifNotEmpty: [ 
-		aStream
-			nextPutAll: ' with';
-			nextPut: Character cr.
-		attributeInitializers
-			do: [ :init | 
-				aStream nextPutAll: '    '.
-				init printOn: aStream ]
-			separatedBy: [ aStream nextPut: Character cr ] ].
-	utilityDefinitions ifNotEmpty: [ 
-		aStream
-			nextPut: Character cr;
-			nextPutAll: 'where';
-			nextPut: Character cr.
-		utilityDefinitions
-			do: [ :def | 
-				aStream nextPutAll: '    '.
-				def printOn: aStream ]
-			separatedBy: [ aStream nextPut: Character cr ] ]
+	^ self subclassResponsibility
 ]
 
 { #category : 'printing' }
 RMDPatchInitializerNode >> printOn: aStream ifIncludedIn: aCollectionOfRMDSyntaxNode addSectionTo: aCollection [
 
-	| start |
-	start := aStream position + 1.
-	xDivisions
-		printOn: aStream
-		ifIncludedIn: aCollectionOfRMDSyntaxNode
-		addSectionTo: aCollection.
-	aStream nextPutAll: ' x '.
-	yDivisions
-		printOn: aStream
-		ifIncludedIn: aCollectionOfRMDSyntaxNode
-		addSectionTo: aCollection.
-	aStream nextPutAll: ' of '.
-	size
-		printOn: aStream
-		ifIncludedIn: aCollectionOfRMDSyntaxNode
-		addSectionTo: aCollection.
-	aStream nextPutAll: ' Patch'.
-	attributeInitializers ifNotEmpty: [ 
-		aStream
-			nextPutAll: ' with';
-			nextPut: Character cr.
-		attributeInitializers
-			do: [ :init | 
-				aStream nextPutAll: '    '.
-				init
-					printOn: aStream
-					ifIncludedIn: aCollectionOfRMDSyntaxNode
-					addSectionTo: aCollection ]
-			separatedBy: [ aStream nextPut: Character cr ] ].
-	utilityDefinitions ifNotEmpty: [ 
-		aStream
-			nextPut: Character cr;
-			nextPutAll: 'where';
-			nextPut: Character cr.
-		utilityDefinitions
-			do: [ :def | 
-				aStream nextPutAll: '    '.
-				def
-					printOn: aStream
-					ifIncludedIn: aCollectionOfRMDSyntaxNode
-					addSectionTo: aCollection ]
-			separatedBy: [ aStream nextPut: Character cr ] ].
-	(aCollectionOfRMDSyntaxNode includes: self) ifTrue: [ 
-		aCollection add: (start to: aStream position) ]
+	^ self subclassResponsibility
 ]
 
 { #category : 'rewriting' }
@@ -219,11 +133,7 @@ RMDPatchInitializerNode >> size: aRMDLiteralNode [
 { #category : 'accessing' }
 RMDPatchInitializerNode >> spaceModel [
 
-	^ RMD2d4waysSpaceModel
-		  squarePatches: self xDivisions
-		  by: self yDivisions
-		  length: self length
-		  unit: self size unit
+	^ self subclassResponsibility
 ]
 
 { #category : 'accessing' }

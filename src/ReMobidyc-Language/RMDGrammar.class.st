@@ -1580,21 +1580,67 @@ RMDGrammar >> patchDefinitionNodeClass [
 { #category : 'parsers-definitions' }
 RMDGrammar >> patchInitializer [
 
-	^ #digit asPParser plus flatten trimBlanks , 'x' asPParser , #digit asPParser plus flatten trimBlanks , 'of' asPParser trimBlanks
-	  , _literal , 'Patch' asPParser trimBlanks , ('with' asPParser , #newline asPParser trimBlanks
+	^ self patchInitializer2d / self patchInitializer3d / self patchInitializer_version1
+]
+
+{ #category : 'parsers-definitions' }
+RMDGrammar >> patchInitializer2d [
+
+	^ self nat , '-way' asPParser trimBlanks ==> #first , (self nat , 'x' asPParser trimBlanks ==> #first)
+	  , (self nat , 'Patch, each' asPParser trimBlanks ==> #first) , _literal
+	  , ('with' asPParser trimBlanks , #newline asPParser trimBlanks
+		   , (self attributeInitializer / self spatialAttributeInitializer2d / self spatialAttributeInitializer3d onlySeparatedBy:
+				    #newline asPParser trimBlanks) ==> #last) optional , self whereClause optional ==> [ :array |
+		  RMD2dPatchInitializerNode
+			  connectivity: array first
+			  xDivisions: array second
+			  yDivisions: array third
+			  length: array fourth
+			  patchAttributeInitializers: (array fifth ifNil: [ Array new ])
+			  utilityDefinitions: (array sixth ifNil: [ Array new ]) ]
+]
+
+{ #category : 'parsers-definitions' }
+RMDGrammar >> patchInitializer3d [
+
+	^ self nat , '-way' asPParser trimBlanks ==> #first , (self nat , 'x' asPParser trimBlanks ==> #first)
+	  , (self nat , 'x' asPParser trimBlanks ==> #first) , self nat
+	  , (('aquatic' asPParser / 'terrestrial' asPParser) trimBlanks , 'Patch, each' asPParser trimBlanks ==> #first) , _literal
+	  , 'x' asPParser trimBlanks , _literal , ('with' asPParser , #newline asPParser trimBlanks
 	   , (self attributeInitializer / self spatialAttributeInitializer2d / self spatialAttributeInitializer3d onlySeparatedBy:
 			    #newline asPParser trimBlanks) ==> #last) optional , self whereClause optional ==> [ :array |
-		  self patchInitializerNodeClass
-			  xDivisions: array first asInteger
-			  yDivisions: array third asInteger
-			  length: array fifth
-			  patchAttributeInitializers: (array seventh ifNil: [ Array new ])
-			  utilityDefinitions: (array eighth ifNil: [ Array new ]) ]
+		  RMD3dPatchInitializerNode
+			  connectivity: array first
+			  xDivisions: array second
+			  yDivisions: array third
+			  zDivisions: array fourth
+			  domain: array fifth asSymbol
+			  length: array sixth
+			  verticalLength: array eighth
+			  patchAttributeInitializers: (array ninth ifNil: [ Array new ])
+			  utilityDefinitions: ((array at: 10) ifNil: [ Array new ]) ]
 ]
 
 { #category : 'class access' }
 RMDGrammar >> patchInitializerNodeClass [
-	^ RMDPatchInitializerNode
+	^ RMD2dPatchInitializerNode
+]
+
+{ #category : 'parsers-definitions' }
+RMDGrammar >> patchInitializer_version1 [
+
+	^ (self nat , '-way' asPParser ==> #first) optional , #digit asPParser plus flatten trimBlanks , 'x' asPParser
+	  , #digit asPParser plus flatten trimBlanks , 'of' asPParser trimBlanks , _literal , 'Patch' asPParser trimBlanks
+	  , ('with' asPParser , #newline asPParser trimBlanks
+		   , (self attributeInitializer / self spatialAttributeInitializer2d / self spatialAttributeInitializer3d onlySeparatedBy:
+				    #newline asPParser trimBlanks) ==> #last) optional , self whereClause optional ==> [ :array |
+		  self patchInitializerNodeClass
+			  connectivity: (array first ifNil: [ 4 ])
+			  xDivisions: array second asInteger
+			  yDivisions: array fourth asInteger
+			  length: array sixth
+			  patchAttributeInitializers: (array eighth ifNil: [ Array new ])
+			  utilityDefinitions: (array ninth ifNil: [ Array new ]) ]
 ]
 
 { #category : 'parsers-atoms' }

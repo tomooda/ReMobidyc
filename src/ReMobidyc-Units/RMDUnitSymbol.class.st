@@ -1,69 +1,70 @@
 Class {
-	#name : #RMDUnitSymbol,
-	#superclass : #RMDUnit,
+	#name : 'RMDUnitSymbol',
+	#superclass : 'RMDUnit',
 	#instVars : [
 		'symbol'
 	],
-	#category : #'ReMobidyc-Units'
+	#category : 'ReMobidyc-Units',
+	#package : 'ReMobidyc-Units'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDUnitSymbol class >> isAbstract [
 
 	^ self = RMDUnitSymbol
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDUnitSymbol >> * aRMDUnit [
 	^ self asCompoundUnit * aRMDUnit
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDUnitSymbol >> ** anInteger [
 	^ self asCompoundUnit ** anInteger
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDUnitSymbol >> / aRMDUnit [
 	^ self asCompoundUnit / aRMDUnit
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 RMDUnitSymbol >> = anObject [
 	^ self class = anObject class and: [ symbol = anObject symbol ]
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDUnitSymbol >> asCompoundUnit [
 	^ RMDCompoundUnit with: self
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 RMDUnitSymbol >> hash [
 	^ self class hash bitXor: symbol hash
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDUnitSymbol >> isCompound [
 	^ false
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 RMDUnitSymbol >> printOn: aStream [
 	aStream nextPutAll: self symbol
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 RMDUnitSymbol >> setSymbol: aString [
 	symbol := aString
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 RMDUnitSymbol >> symbol [
 	^ symbol
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 RMDUnitSymbol >> symbolsAndOrdersDo: aBlock [
 	aBlock value: self value: 1
 ]

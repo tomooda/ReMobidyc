@@ -1,26 +1,27 @@
 Class {
-	#name : #RMDCompoundUnit,
-	#superclass : #RMDUnit,
+	#name : 'RMDCompoundUnit',
+	#superclass : 'RMDUnit',
 	#instVars : [
 		'unitSymbolsAndOrders',
 		'scale'
 	],
-	#category : #'ReMobidyc-Units'
+	#category : 'ReMobidyc-Units',
+	#package : 'ReMobidyc-Units'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 RMDCompoundUnit class >> from: aDictionary [
 	^ self new
 		setUnitSymbolsAndOrders: aDictionary;
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 RMDCompoundUnit class >> noDimension [
 	^ self from: OrderedDictionary new
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 RMDCompoundUnit class >> with: aRMDUnitSymbol [
 	^ self
 		from:
@@ -29,7 +30,7 @@ RMDCompoundUnit class >> with: aRMDUnitSymbol [
 				yourself)
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDCompoundUnit >> * aRMDUnit [
 	| syms |
 	syms := unitSymbolsAndOrders copy.
@@ -45,7 +46,7 @@ RMDCompoundUnit >> * aRMDUnit [
 	^ self class from: syms
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDCompoundUnit >> ** anInteger [
 	| syms |
 	syms := OrderedDictionary new: unitSymbolsAndOrders size.
@@ -56,7 +57,7 @@ RMDCompoundUnit >> ** anInteger [
 	^ self class from: syms
 ]
 
-{ #category : #arithmetics }
+{ #category : 'arithmetics' }
 RMDCompoundUnit >> / aRMDUnit [
 	| syms |
 	syms := unitSymbolsAndOrders copy.
@@ -72,35 +73,35 @@ RMDCompoundUnit >> / aRMDUnit [
 	^ self class from: syms
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 RMDCompoundUnit >> = anObject [
 	^ self == anObject
 		or: [ self class = anObject class
 				and: [ unitSymbolsAndOrders = anObject unitSymbolsAndOrders ] ]
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDCompoundUnit >> fromSI: aNumber [
 
 	^ aNumber / self scale
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDCompoundUnit >> hasDimension [
 	^ unitSymbolsAndOrders notEmpty
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 RMDCompoundUnit >> hash [
 	^ self class hash bitXor: unitSymbolsAndOrders hash
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDCompoundUnit >> isCompound [
 	^ true
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 RMDCompoundUnit >> isProportional [
 	unitSymbolsAndOrders
 		keysDo: [ :unit | 
@@ -109,7 +110,7 @@ RMDCompoundUnit >> isProportional [
 	^ true
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 RMDCompoundUnit >> printOn: aStream [
 
 	(unitSymbolsAndOrders associations select: [ :assoc | 
@@ -135,7 +136,7 @@ RMDCompoundUnit >> printOn: aStream [
 			separatedBy: [ aStream nextPut: $  ] ]
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDCompoundUnit >> scale [
 
 	^ scale ifNil: [ 
@@ -146,30 +147,30 @@ RMDCompoundUnit >> scale [
 		  scale := s ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 RMDCompoundUnit >> setUnitSymbolsAndOrders: aDictionary [
 	unitSymbolsAndOrders := aDictionary
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 RMDCompoundUnit >> siUnit [
 	^ unitSymbolsAndOrders associations
 		inject: self class noDimension
 		into: [ :unit :assoc | unit siUnit * (assoc key siUnit ** assoc value) ]
 ]
 
-{ #category : #enumerating }
+{ #category : 'enumerating' }
 RMDCompoundUnit >> symbolsAndOrdersDo: aBlock [
 	unitSymbolsAndOrders keysAndValuesDo: aBlock
 ]
 
-{ #category : #conversions }
+{ #category : 'conversions' }
 RMDCompoundUnit >> toSI: aNumber [
 
 	^ aNumber * self scale
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 RMDCompoundUnit >> unitSymbolsAndOrders [
 	^ unitSymbolsAndOrders
 ]

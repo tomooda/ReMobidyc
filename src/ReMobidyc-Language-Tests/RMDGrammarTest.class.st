@@ -1409,8 +1409,9 @@ where
 RMDGrammarTest >> testPatchInitializer [
 
 	| node |
-	node := grammar patchInitializer parse: '10x20 of 5[m] Patch'.
+	node := grammar patchInitializer parse: '8-way 10x20 of 5[m] Patch'.
 	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 8.
 	self assert: node xDivisions equals: 10.
 	self assert: node yDivisions equals: 20.
 	self assert: node size literal equals: '5'.
@@ -1423,22 +1424,119 @@ RMDGrammarTest >> testPatchInitializer [
 	where
 		alpha = 12345 [kcal]'.
 	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 4.
 	self assert: node xDivisions equals: 15.
 	self assert: node yDivisions equals: 30.
 	self assert: node size literal equals: '4'.
 	self assert: node size unit equals: 'm^2' asRMDUnit.
 	self assert: node length closeTo: 2.0.
 	self assert: node attributeInitializers size equals: 2.
-	self
-		assert: node attributeInitializers first identifier
-		equals: 'green'.
-	self
-		assert: node attributeInitializers second identifier
-		equals: 'fertility'.
+	self assert: node attributeInitializers first identifier equals: 'green'.
+	self assert: node attributeInitializers second identifier equals: 'fertility'.
 	self assert: node utilityDefinitions size equals: 1.
-	self
-		assert: node utilityDefinitions first variable identifier
-		equals: 'alpha'
+	self assert: node utilityDefinitions first variable identifier equals: 'alpha'
+]
+
+{ #category : 'tests' }
+RMDGrammarTest >> testPatchInitializer2d [
+
+	| node |
+	node := grammar patchInitializer parse: '8-way 10x20 Patch, each 5[m]'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 8.
+	self assert: node xDivisions equals: 10.
+	self assert: node yDivisions equals: 20.
+	self assert: node size literal equals: '5'.
+	self assert: node size unit equals: 'm' asRMDUnit.
+	self assert: node length closeTo: 5.0.
+	self assert: node attributeInitializers isEmpty.
+	node := grammar patchInitializer parse: '4-way 15x30 Patch, each 4[m^2] with
+	green = 10000 [kcal]
+	fertility = alpha
+	where
+		alpha = 12345 [kcal]'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 4.
+	self assert: node xDivisions equals: 15.
+	self assert: node yDivisions equals: 30.
+	self assert: node size literal equals: '4'.
+	self assert: node size unit equals: 'm^2' asRMDUnit.
+	self assert: node length closeTo: 2.0.
+	self assert: node attributeInitializers size equals: 2.
+	self assert: node attributeInitializers first identifier equals: 'green'.
+	self assert: node attributeInitializers second identifier equals: 'fertility'.
+	self assert: node utilityDefinitions size equals: 1.
+	self assert: node utilityDefinitions first variable identifier equals: 'alpha'
+]
+
+{ #category : 'tests' }
+RMDGrammarTest >> testPatchInitializer3d [
+
+	| node |
+	node := grammar patchInitializer3d parse: '6-way 3x4x5 aquatic Patch, each 1[cm] x 1 [cm]'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 6.
+	self assert: node xDivisions equals: 3.
+	self assert: node yDivisions equals: 4.
+	self assert: node zDivisions equals: 5.
+	self assert: node domain equals: #aquatic.
+	self assert: node size literal equals: '1'.
+	self assert: node size unit equals: 'cm' asRMDUnit.
+	self assert: node length closeTo: 0.01.
+	self assert: node attributeInitializers isEmpty.
+	self assert: node patchVerticalLength equals: '1 [cm]' asRMDExpression.
+	node := grammar patchInitializer3d parse: '26-way 10x11x3 terrestrial Patch, each 4[km^2] x 100 [m] with
+	food = 10000 [kcal]
+	predator = p
+	where
+		p = 10'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 26.
+	self assert: node xDivisions equals: 10.
+	self assert: node yDivisions equals: 11.
+	self assert: node zDivisions equals: 3.
+	self assert: node domain equals: #terrestrial.
+	self assert: node size literal equals: '4'.
+	self assert: node size unit equals: 'km^2' asRMDUnit.
+	self assert: node length closeTo: 2000.0.
+	self assert: node patchVerticalLength equals: '100 [m]' asRMDExpression.
+	self assert: node attributeInitializers size equals: 2.
+	self assert: node attributeInitializers first identifier equals: 'food'.
+	self assert: node attributeInitializers second identifier equals: 'predator'.
+	self assert: node utilityDefinitions size equals: 1.
+	self assert: node utilityDefinitions first variable identifier equals: 'p'
+]
+
+{ #category : 'tests' }
+RMDGrammarTest >> testPatchInitializer_version1 [
+
+	| node |
+	node := grammar patchInitializer parse: '8-way 10x20 of 5[m] Patch'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 8.
+	self assert: node xDivisions equals: 10.
+	self assert: node yDivisions equals: 20.
+	self assert: node size literal equals: '5'.
+	self assert: node size unit equals: 'm' asRMDUnit.
+	self assert: node length closeTo: 5.0.
+	self assert: node attributeInitializers isEmpty.
+	node := grammar patchInitializer parse: '15x30 of 4[m^2] Patch with
+	green = 10000 [kcal]
+	fertility = alpha
+	where
+		alpha = 12345 [kcal]'.
+	self assert: node isPatchInitializerNode.
+	self assert: node connectivity equals: 4.
+	self assert: node xDivisions equals: 15.
+	self assert: node yDivisions equals: 30.
+	self assert: node size literal equals: '4'.
+	self assert: node size unit equals: 'm^2' asRMDUnit.
+	self assert: node length closeTo: 2.0.
+	self assert: node attributeInitializers size equals: 2.
+	self assert: node attributeInitializers first identifier equals: 'green'.
+	self assert: node attributeInitializers second identifier equals: 'fertility'.
+	self assert: node utilityDefinitions size equals: 1.
+	self assert: node utilityDefinitions first variable identifier equals: 'alpha'
 ]
 
 { #category : 'tests' }

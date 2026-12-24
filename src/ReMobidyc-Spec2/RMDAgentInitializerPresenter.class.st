@@ -97,14 +97,7 @@ RMDAgentInitializerPresenter >> defaultLayout [
 RMDAgentInitializerPresenter >> initializePresenters [
 
 	super initializePresenters.
-	self whenBuiltDo: [
-		self withAdapterDo: [ :a |
-			a widgetDo: [ :w |
-				w
-					color: Color white;
-					borderColor: Color darkGray;
-					borderWidth: 1 ] ].
-		self updateLayout ]
+	self whenBuiltDo: [ self updateLayout ]
 ]
 
 { #category : 'layouting' }
@@ -146,10 +139,11 @@ RMDAgentInitializerPresenter >> uninitializedAttributes [
 { #category : 'updating' }
 RMDAgentInitializerPresenter >> updateLayout [
 
-	self layout: self newLayout".
-	self withWidgetDo: [ :w | 
-		w
-			update: #color: with: { Color white };
-			update: #borderColor: with: { Color darkGray };
-			update: #borderWidth: with: { 1 } ]"
+	self layout: self newLayout.
+	self withAdapterDo: [ :a |
+			a widgetDo: [ :w |
+					w
+						borderColor: Color lightGray;
+						borderWidth: 2;
+						color: (Color gray: 0.95) ] ]
 ]

@@ -17,7 +17,7 @@ RMDSimulationDefinitionNode class >> empty [
 	^ self
 		timeDefinition: RMDSimulationTimeDefinitionNode empty
 		worldInitializer: RMDWorldInitializerNode empty
-		patchInitializer: RMDPatchInitializerNode empty
+		patchInitializer: RMD2dPatchInitializerNode empty
 		animatInitializers: Array new
 ]
 

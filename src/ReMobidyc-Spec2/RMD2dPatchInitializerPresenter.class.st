@@ -1,7 +1,8 @@
 Class {
-	#name : 'RMDPatchInitializerPresenter',
+	#name : 'RMD2dPatchInitializerPresenter',
 	#superclass : 'RMDAgentInitializerPresenter',
 	#instVars : [
+		'connectivityDropList',
 		'xDivisionsField',
 		'yDivisionsField',
 		'sizeField',
@@ -13,58 +14,51 @@ Class {
 }
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> agentDefinition [
+RMD2dPatchInitializerPresenter >> agentDefinition [
 
 	^ simulationModel ifNotNil: #patchDefinition
 ]
 
 { #category : 'layout' }
-RMDPatchInitializerPresenter >> defaultLayout [
+RMD2dPatchInitializerPresenter >> defaultLayout [
 
 	<script: 'self new open'>
 	<spec>
-	^ super defaultLayout
-		  add: (SpBoxLayout newHorizontal
-				   vAlignCenter;
-				   add: xDivisionsField width: 100;
-				   add: ' x ' expand: false;
-				   add: yDivisionsField width: 100;
-				   add: ' of ' expand: false;
-				   add: sizeField width: 100;
-				   add: sizeUnitDropList width: 100;
-				   add: ' Patch with' expand: false;
-				   yourself)
-		  expand: false;
-		  yourself
+	^ self newLayout
 ]
 
 { #category : 'initialization' }
-RMDPatchInitializerPresenter >> initializePresenters [
+RMD2dPatchInitializerPresenter >> initializePresenters [
 
 	super initializePresenters.
+	connectivityDropList := self newDropList
+		                        items: #( 4 8 );
+		                        selectItem: 4;
+		                        whenSelectedItemChangedDo: [ :connectivity |
+			                        connectivity ifNotNil: [ node ifNotNil: [ node connectivity: connectivity ] ] ];
+		                        yourself.
 	xDivisionsField := self newNumberInput
 		                   beInteger;
 		                   bePositive;
 		                   whenLastValidNumberChangedDo: [ :int |
-			                   | nat |
-			                   nat := int max: 1.
-			                   xDivisionsField text: nat printString.
-			                   node ifNotNil: [ node xDivisions: nat ] ];
+				                   | nat |
+				                   nat := int max: 1.
+				                   xDivisionsField text: nat printString.
+				                   node ifNotNil: [ node xDivisions: nat ] ];
 		                   yourself.
 	yDivisionsField := self newNumberInput
 		                   beInteger;
 		                   bePositive;
 		                   whenLastValidNumberChangedDo: [ :int |
-			                   | nat |
-			                   nat := int max: 1.
-			                   yDivisionsField text: nat printString.
-			                   node ifNotNil: [ node yDivisions: nat ] ];
+				                   | nat |
+				                   nat := int max: 1.
+				                   yDivisionsField text: nat printString.
+				                   node ifNotNil: [ node yDivisions: nat ] ];
 		                   yourself.
 	sizeField := self newNumberInput
 		             beFloat;
 		             bePositive;
-		             whenLastValidNumberChangedDo: [ :val |
-			             node ifNotNil: [ node size literal: val printString ] ];
+		             whenLastValidNumberChangedDo: [ :val | node ifNotNil: [ node size literal: val printString ] ];
 		             yourself.
 	sizeUnitDropList := self newDropList
 		                    items: {
@@ -83,47 +77,55 @@ RMDPatchInitializerPresenter >> initializePresenters [
 				                    (RMDUnit at: 'ha') };
 		                    selectIndex: 1;
 		                    whenSelectedItemChangedDo: [ :newUnit |
-			                    node ifNotNil: [
-					                    | numeric |
-					                    numeric := node length.
-					                    newUnit siUnit = (RMDUnit at: 'm') ifFalse: [
-							                    numeric := numeric squared ].
-					                    node size: (RMDLiteralNode
-								                     literal:
-									                     (newUnit fromSI: numeric) printString
-								                     unit: newUnit).
-					                    self updateSizeField ] ];
+				                    node ifNotNil: [
+							                    | numeric |
+							                    numeric := node length.
+							                    newUnit siUnit = (RMDUnit at: 'm') ifFalse: [ numeric := numeric squared ].
+							                    node size: (RMDLiteralNode literal: (newUnit fromSI: numeric) printString unit: newUnit).
+							                    self updateSizeField ] ];
 		                    yourself
 ]
 
-{ #category : 'instance creation' }
-RMDPatchInitializerPresenter >> newLayout [
+{ #category : 'layout' }
+RMD2dPatchInitializerPresenter >> newLayout [
 
 	| newLayout |
 	newLayout := SpBoxLayout newVertical
-		             borderWidth: 0;
-		             spacing: 0;
+		             borderWidth: 1;
+		             spacing: 5;
+		             add: ((Form extent: 1 @ 4 depth: 32)
+				              fillFromYColorBlock: [ :x | Color transparent ];
+				              yourself) asPresenter
+		             expand: false;
 		             add: (SpBoxLayout newHorizontal
 				              vAlignCenter;
+				              add: connectivityDropList width: 50;
+				              add: '-way    ' expand: false;
 				              add: xDivisionsField width: 100;
 				              add: ' x ' asPresenter expand: false;
 				              add: yDivisionsField width: 100;
-				              add: ' of ' asPresenter expand: false;
+				              add: ' Patch, each ' asPresenter expand: false;
 				              add: sizeField width: 100;
 				              add: sizeUnitDropList width: 100;
-				              add: ' Patch with' asPresenter expand: false;
+				              add: ' with' asPresenter expand: false;
 				              yourself)
 		             height: self class inputTextHeight;
 		             yourself.
-
 	self attributesAndUtilitiesToNewLayout: newLayout.
+	newLayout
+		add: ((Form extent: 1 @ 4 depth: 32)
+				 fillFromYColorBlock: [ :x | Color transparent ];
+				 yourself) asPresenter
+		expand: false.
 	^ newLayout
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> nodeChanged [
+RMD2dPatchInitializerPresenter >> nodeChanged [
+
 	super nodeChanged.
 	self
+		updateConnectivityDropList;
 		updateXDivisionsField;
 		updateYDivisionsField;
 		updateSizeField;
@@ -131,46 +133,52 @@ RMDPatchInitializerPresenter >> nodeChanged [
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> preferredHeight [
+RMD2dPatchInitializerPresenter >> preferredHeight [
 	^ (node attributeInitializers size + 1) * self class inputTextHeight
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> sizeField [
+RMD2dPatchInitializerPresenter >> sizeField [
 	^ sizeField
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> sizeUnitDropList [
+RMD2dPatchInitializerPresenter >> sizeUnitDropList [
 	^ sizeUnitDropList
 ]
 
 { #category : 'updating' }
-RMDPatchInitializerPresenter >> updateSizeField [
+RMD2dPatchInitializerPresenter >> updateConnectivityDropList [
+
+	node ifNotNil: [ connectivityDropList selectItem: node connectivity ]
+]
+
+{ #category : 'updating' }
+RMD2dPatchInitializerPresenter >> updateSizeField [
 	node ifNotNil: [ sizeField text: node size literal ]
 ]
 
 { #category : 'updating' }
-RMDPatchInitializerPresenter >> updateSizeUnitField [
+RMD2dPatchInitializerPresenter >> updateSizeUnitField [
 	node ifNotNil: [ sizeUnitDropList selectItem: node size unit ]
 ]
 
 { #category : 'updating' }
-RMDPatchInitializerPresenter >> updateXDivisionsField [
+RMD2dPatchInitializerPresenter >> updateXDivisionsField [
 	node ifNotNil: [ xDivisionsField text: node xDivisions printString ]
 ]
 
 { #category : 'updating' }
-RMDPatchInitializerPresenter >> updateYDivisionsField [
+RMD2dPatchInitializerPresenter >> updateYDivisionsField [
 	node ifNotNil: [ yDivisionsField text: node yDivisions printString ]
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> xDivisionsField [
+RMD2dPatchInitializerPresenter >> xDivisionsField [
 	^ xDivisionsField
 ]
 
 { #category : 'accessing' }
-RMDPatchInitializerPresenter >> yDivisionsField [
+RMD2dPatchInitializerPresenter >> yDivisionsField [
 	^ yDivisionsField
 ]

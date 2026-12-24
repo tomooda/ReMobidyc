@@ -1,7 +1,7 @@
-Extension { #name : 'RMDPatchInitializerNodeTest' }
+Extension { #name : 'RMD2dPatchInitializerNodeTest' }
 
 { #category : '*ReMobidyc-Interpreter-Tests' }
-RMDPatchInitializerNodeTest >> testEvalIn [
+RMD2dPatchInitializerNodeTest >> testEvalIn [
 
 	| patchDef patchInitializer grass fertility count |
 	patchDef := parser patchDefinition end parse: 'Patch with

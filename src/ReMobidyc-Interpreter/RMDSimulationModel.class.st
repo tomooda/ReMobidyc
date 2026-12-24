@@ -76,7 +76,7 @@ RMDSimulationModel class >> goatAndWolf [
 						           during: '2[year]'
 						           by: '0.5[day]')
 				          worldInitializer: RMDWorldInitializerNode empty
-				          patchInitializer: (RMDPatchInitializerNode
+				          patchInitializer: (RMD2dPatchInitializerNode
 						           grassInitializer: 10
 						           by: 10
 						           of: '5[km]'
@@ -167,10 +167,9 @@ RMDSimulationModel class >> sugarScape [
 
 	^ self new
 		  name: 'Sugarscape';
-		  authors: {'Tomohiro Oda'};
+		  authors: { 'Tomohiro Oda' };
 		  date: '2023-01-07T10:11:44.444037+09:00' asDateAndTime;
-		  description:
-			  'A simple demo that goat moves around to eat grasses on the field.';
+		  description: 'A simple demo that goat moves around to eat grasses on the field.';
 		  load: RMDWorldDefinitionNode empty;
 		  load: RMDPatchDefinitionNode grassField;
 		  load: RMDAnimatDefinitionNode goat;
@@ -183,38 +182,26 @@ RMDSimulationModel class >> sugarScape [
 		  load: (RMDTaskDefinitionNode goat_respire: '2500 [kcal/day]');
 		  load: (RMDTaskDefinitionNode goat_starve: '1000 [kcal]');
 		  load: RMDTaskDefinitionNode goat_walk_for_grass;
-		  load:
-			  (RMDTaskDefinitionNode
-				   goat_eat: '3000 [kcal/day]'
-				   upto: '10000[kcal]');
+		  load: (RMDTaskDefinitionNode goat_eat: '3000 [kcal/day]' upto: '10000[kcal]');
 		  load: RMDTaskDefinitionNode goat_reproduce;
-		  load: (RMDTaskDefinitionNode
-				   patch_grow_grass: '1000[kcal/day]'
-				   upto: '1000000[kcal]');
+		  load: (RMDTaskDefinitionNode patch_grow_grass: '1000[kcal/day]' upto: '1000000[kcal]');
 		  load: (RMDSimulationDefinitionNode
-				   timeDefinition:
-					   (RMDSimulationTimeDefinitionNode
-						    during: '2[year]'
-						    by: '0.5[day]')
+				   timeDefinition: (RMDSimulationTimeDefinitionNode during: '2[year]' by: '0.5[day]')
 				   worldInitializer: RMDWorldInitializerNode empty
-				   patchInitializer: (RMDPatchInitializerNode
+				   patchInitializer: (RMD2dPatchInitializerNode
 						    grassInitializer: 10
 						    by: 10
 						    of: '5[km]'
 						    grass: '0[kcal]'
 						    to: '700000[kcal]')
-				   animatInitializers: { (RMDAnimatInitializerNode
-						    goatInitializer: 100
-						    bloodSugar: '5000[kcal]'
-						    to: '9000[kcal]') });
+				   animatInitializers: { (RMDAnimatInitializerNode goatInitializer: 100 bloodSugar: '5000[kcal]' to: '9000[kcal]') });
 		  addRenderer: (RMDBackgroundColorRenderer color: Color black);
 		  addRenderer: (RMDPatchColorAlphaRenderer
 				   color: Color green
 				   alpha: 'my grass' asRMDExpression
 				   between: '0[kcal]' asRMDExpression
 				   and: '1000000[kcal]' asRMDExpression);
-		  addRenderer:
-			  (RMDAnimatDotRenderer on: 'Goat' shapeSize: 7 color: Color yellow);
+		  addRenderer: (RMDAnimatDotRenderer on: 'Goat' shapeSize: 7 color: Color yellow);
 		  yourself
 ]
 

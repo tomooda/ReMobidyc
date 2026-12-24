@@ -1,0 +1,22 @@
+Extension { #name : 'RMD2dPatchInitializerNode' }
+
+{ #category : '*ReMobidyc-Interpreter' }
+RMD2dPatchInitializerNode >> evalIn: aRMDInterpreter [
+
+	| patchDefinition |
+	patchDefinition := aRMDInterpreter simulationModel patchDefinition.
+	aRMDInterpreter memory allocatePatches: xDivisions * yDivisions definition: patchDefinition.
+	aRMDInterpreter patchesDo: [ :patch |
+			aRMDInterpreter withInitializerContextWithSubject: patch definition: patchDefinition do: [
+					patchDefinition evalIn: aRMDInterpreter.
+					super evalIn: aRMDInterpreter ] ]
+]
+
+{ #category : '*ReMobidyc-Interpreter' }
+RMD2dPatchInitializerNode >> typecheckIn: aRMDInterpreter [
+
+	aRMDInterpreter context
+		subjectDefinition: aRMDInterpreter simulationModel patchDefinition;
+		loadUtilityDefinitions: utilityDefinitions.
+	^ super typecheckIn: aRMDInterpreter
+]

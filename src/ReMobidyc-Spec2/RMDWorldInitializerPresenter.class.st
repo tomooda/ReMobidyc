@@ -26,16 +26,25 @@ RMDWorldInitializerPresenter >> newLayout [
 
 	| newLayout |
 	newLayout := SpBoxLayout newVertical
-		             borderWidth: 0;
-		             spacing: 0;
+		             borderWidth: 1;
+		             spacing: 5;
+		             add: ((Form extent: 1 @ 4 depth: 32)
+				              fillFromYColorBlock: [ :x | Color transparent ];
+				              yourself) asPresenter
+		             expand: false;
 		             add: (SpBoxLayout newHorizontal
 				              vAlignCenter;
-				              add: 'World with' expand: false;
+				              add: ' World with' expand: false;
 				              yourself)
 		             expand: false;
 		             yourself.
 
 	self attributesAndUtilitiesToNewLayout: newLayout.
+	newLayout
+		add: ((Form extent: 1 @ 4 depth: 32)
+				 fillFromYColorBlock: [ :x | Color transparent ];
+				 yourself) asPresenter
+		height: 5.
 	^ newLayout
 ]
 
